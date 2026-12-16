@@ -4,6 +4,7 @@ from pathlib import Path
 from flask import Flask, abort, jsonify, request
 from werkzeug.exceptions import BadRequest, HTTPException, RequestEntityTooLarge
 
+from backend.nlp.preprocess import split_sentences
 from backend.nlp.stub_engine import StubEngine
 
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
@@ -38,6 +39,10 @@ def read_text():
         abort(400, "Please enter some text to check.")
     if len(text) > MAX_CHARACTERS:
         abort(413, TOO_LONG)
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        abort(400, "The text contains a character that cannot be read.")
     return text
 
 
@@ -61,7 +66,7 @@ def create_app(engine=None):
 
     The engine is passed in, like constructor injection in Spring, so tests can
     supply a fake one. It must stay optional: the "flask run" command calls this
-    function without arguments. The routes start using it in step 5.
+    function without arguments.
     """
     if engine is None:
         engine = StubEngine()  # Placeholder. Task 2B puts the real engine here.
@@ -84,8 +89,9 @@ def create_app(engine=None):
 
     @app.post("/correct")
     def correct():
-        """Check the submitted text. Temporary: only validates it until step 5."""
-        read_text()
-        return jsonify(results=[])
+        """Correct the submitted text, one sentence at a time."""
+        sentences = split_sentences(read_text())
+        results = [engine.correct(sentence).to_dict() for sentence in sentences]
+        return jsonify(results=results)
 
     return app
