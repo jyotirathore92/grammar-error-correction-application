@@ -1,4 +1,5 @@
-"""Inspects, tidies, cleans and labels the dataset, and saves the findings. Run with: python -m dataset.prepare"""
+"""Prepares the dataset, saving the findings and the practice sentences. Run with: python -m dataset.prepare"""
+import json
 import re
 from collections import Counter
 from difflib import SequenceMatcher
@@ -10,7 +11,11 @@ from backend.nlp.categories import CATEGORIES, OTHER, find_edits
 from backend.nlp.preprocess import split_sentences
 from dataset.download import load_raw
 
-FINDINGS = Path(__file__).resolve().parent.parent / "docs" / "dataset-findings.md"
+PROJECT = Path(__file__).resolve().parent.parent
+FINDINGS = PROJECT / "docs" / "dataset-findings.md"
+TUNING_SET = PROJECT / "data" / "tuning_set.csv"
+MISTAKE_COUNT = 200  # Practice sentences that contain mistakes.
+CORRECT_COUNT = 100  # Practice sentences that the app should leave alone.
 SEED = 42  # Fixed, so that every run picks the same random rows.
 MIN_PEOPLE = 2  # A type of mistake counts if at least this many of the 4 people fixed it.
 
@@ -186,13 +191,77 @@ def count_categories(labelled):
     return lines + ["", f"Sentences with no agreed type: {none}"]
 
 
+def choose_with_mistakes(labelled, total):
+    """Choose sentences with mistakes, shared as evenly as possible over the seven types.
+
+    The rarest type goes first, before its few sentences are used up by the others.
+    """
+    def having(name):
+        return labelled[labelled.categories.map(lambda found: name in found)]
+
+    names = sorted(dict.fromkeys(CATEGORIES.values()), key=lambda name: len(having(name)))
+    chosen = []
+    for position, name in enumerate(names):
+        share = (total - len(chosen)) // (len(names) - position)
+        available = having(name).drop(index=chosen, errors="ignore")
+        chosen += list(available.sample(min(share, len(available)), random_state=SEED).index)
+    return labelled.loc[chosen]
+
+
+def choose_correct(labelled, used, total):
+    """Choose correct sentences: those nobody changed, then corrections two people share.
+
+    The second kind comes only from unused sentences. It is marked, because a
+    corrected sentence can still contain a mistake.
+    """
+    unchanged = labelled[labelled.is_correct]
+    unchanged = unchanged.sample(min(total, len(unchanged)), random_state=SEED)
+    shared = labelled[~labelled.is_correct & ~labelled.index.isin(used)
+                      & labelled.apply(lambda row: row.targets.count(row.target) >= 2, axis=1)]
+    shared = shared.sample(total - len(unchanged), random_state=SEED)
+    return pd.concat([unchanged.assign(from_correction=False),
+                      shared.assign(source=shared.target, from_correction=True)])
+
+
+def build_tuning_set(labelled, mistake_count=MISTAKE_COUNT, correct_count=CORRECT_COUNT):
+    """Return the practice sentences for adjusting the engine in Task 2B."""
+    mistakes = choose_with_mistakes(labelled, mistake_count)
+    correct = choose_correct(labelled, mistakes.index, correct_count)
+    rows = []
+    for row in mistakes.itertuples():
+        # Leave out "no change": it would reward the app for missing the mistake.
+        targets = [target for target in dict.fromkeys(row.targets) if target != row.source]
+        rows.append([row.source, row.target, json.dumps(targets),
+                     "; ".join(row.categories), False, False])
+    for row in correct.itertuples():
+        rows.append([row.source, row.source, json.dumps([row.source]),
+                     "", True, row.from_correction])
+    table = pd.DataFrame(rows, columns=[
+        "source", "target", "targets", "categories", "is_correct", "from_correction"])
+    table.insert(0, "id", range(1, len(table) + 1))
+    return table
+
+
+def describe_tuning_set(table):
+    """Return Markdown lines that summarise the practice sentences."""
+    types = Counter(name for names in table.categories if names for name in names.split("; "))
+    return ["", "## Practice sentences (tuning set)", "",
+            f"- With mistakes: {(~table.is_correct).sum()}",
+            f"- Correct, nobody changed them: {(table.is_correct & ~table.from_correction).sum()}",
+            f"- Correct, taken from a shared correction: {table.from_correction.sum()}",
+            "", "| Type | Sentences |", "|---|---|",
+            *(f"| {name} | {count} |" for name, count in types.most_common())]
+
+
 def main():
     raw = load_raw()
     cleaned, cleaning = clean(raw)
     single, preprocessing = keep_single_sentences(cleaned)
     labelled = label(single)
+    tuning_set = build_tuning_set(labelled)
+    tuning_set.to_csv(TUNING_SET, index=False, lineterminator="\n")
     lines = ["# Dataset findings", "", *inspect(raw), *cleaning, *preprocessing,
-             *count_categories(labelled)]
+             *count_categories(labelled), *describe_tuning_set(tuning_set)]
     text = "\n".join(lines) + "\n"
     FINDINGS.parent.mkdir(exist_ok=True)
     FINDINGS.write_text(text, encoding="utf-8")

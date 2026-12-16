@@ -1,6 +1,12 @@
-"""Tests for the rule that counts types of mistake. Run with: python -m pytest"""
-from backend.nlp.categories import AGREEMENT, ARTICLE, TENSE, LabelledEdit
-from dataset.prepare import agreed_categories
+"""Tests for counting types of mistake and choosing practice sentences."""
+import json
+
+import pandas as pd
+
+from backend.nlp.categories import (
+    AGREEMENT, ARTICLE, CATEGORIES, TENSE, LabelledEdit,
+)
+from dataset.prepare import agreed_categories, build_tuning_set
 
 
 def person(*categories):
@@ -29,3 +35,34 @@ def test_one_person_fixing_two_articles_is_still_one_person():
 
 def test_correct_sentence_has_no_types():
     assert agreed_categories([[], [], [], []]) == []
+
+
+def make_labelled():
+    """Return invented data: 5 sentences for each type, and 3 that are correct."""
+    rows = []
+    for name in dict.fromkeys(CATEGORIES.values()):
+        for number in range(5):
+            source, fixed = f"bad {name} {number}", f"good {name} {number}"
+            rows.append([source, fixed, [fixed, fixed, "other", source], [name], False])
+    for number in range(3):
+        source = f"fine {number}"
+        rows.append([source, source, [source] * 4, [], True])
+    return pd.DataFrame(
+        rows, columns=["source", "target", "targets", "categories", "is_correct"])
+
+
+def test_tuning_set_is_balanced_and_has_no_repeats():
+    table = build_tuning_set(make_labelled(), mistake_count=14, correct_count=10)
+    mistakes = table[~table.is_correct]
+    assert set(mistakes.categories.value_counts()) == {2}  # 14 over 7 types.
+    assert table.is_correct.sum() == 10
+    assert table.from_correction.sum() == 7  # Only 3 were correct to begin with.
+    assert table.source.is_unique
+    # No sentence appears both with its mistake and as its own correction.
+    assert not set(mistakes.target) & set(table[table.is_correct].source)
+
+
+def test_tuning_set_never_accepts_an_unfixed_mistake():
+    table = build_tuning_set(make_labelled(), mistake_count=14, correct_count=10)
+    for row in table[~table.is_correct].itertuples():
+        assert row.source not in json.loads(row.targets)
