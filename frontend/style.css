@@ -1,0 +1,194 @@
+/* ---------- Layout (phone first) ---------- */
+
+/* Width then includes padding and border, so full-width boxes do not overflow. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.5rem;
+}
+
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+
+label {
+  display: block;
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+}
+
+/* Form controls do not inherit the page font by default. */
+textarea,
+button {
+  font: inherit;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+button {
+  padding: 0.6rem 1.25rem;
+}
+
+/* Reserves one line, so the page does not jump when a message appears. */
+#message {
+  min-height: 1.5rem;
+  margin: 1rem 0;
+}
+
+.card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid;
+}
+
+/* One column on phones; the media query below adds the second. */
+.sentences {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.original,
+.corrected {
+  padding: 0.75rem;
+  border: 1px solid;
+}
+
+/* Breaks very long words, such as URLs, instead of widening the page. */
+.card p {
+  overflow-wrap: anywhere;
+}
+
+.errors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.errors li {
+  padding: 0.75rem 0;
+  border-top: 1px solid;
+}
+
+.errors p {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .sentences {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Colours, highlights and focus ---------- */
+
+body {
+  color: #1f2937;
+  background: #f5f7fa;
+}
+
+textarea,
+.card {
+  background: #fff;
+  border: 1px solid #6b7280;
+  border-radius: 0.5rem;
+}
+
+button {
+  color: #1f2937;
+  background: #fff;
+  border: 1px solid #6b7280;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+#check-button {
+  color: #fff;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+/* Grey and dashed, so the waiting state does not depend on colour alone. */
+#check-button:disabled {
+  color: #4b5563;
+  background: #e5e7eb;
+  border: 1px dashed #6b7280;
+  cursor: not-allowed;
+}
+
+/* Shown for keyboard users; the offset keeps it clear of the button's edge. */
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.original,
+.corrected {
+  border: 0;
+  border-left: 4px solid;
+}
+
+.original {
+  background: #fef2f2;
+  border-color: #b91c1c;
+}
+
+.corrected {
+  background: #f0fdf4;
+  border-color: #15803d;
+}
+
+del,
+.insertion-marker {
+  color: #991b1b;
+  background: #fecaca;
+}
+
+del { text-decoration: line-through 2px; }
+
+ins {
+  color: #14532d;
+  background: #bbf7d0;
+  text-decoration: underline 2px;
+}
+
+.insertion-marker {
+  margin-right: 0.25rem;
+  padding: 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.errors li { border-color: #d1d5db; }
+
+.no-errors {
+  color: #166534;
+  font-weight: 600;
+}

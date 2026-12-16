@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Without this, phones render at desktop width and zoom out. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grammar Error Correction</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: run only after the HTML is parsed, so the elements exist. -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Grammar Error Correction</h1>
+    <p>Enter English sentences or paragraphs to find and correct grammar errors.</p>
+  </header>
+
+  <main>
+    <form id="grammar-form">
+      <label for="input-text">Your text</label>
+      <textarea id="input-text" rows="6"
+                placeholder="She go to college every day."></textarea>
+      <div class="actions">
+        <button type="submit" id="check-button">Check Grammar</button>
+        <!-- type="button": the default type inside a form is "submit". -->
+        <button type="button" id="clear-button">Clear</button>
+      </div>
+    </form>
+
+    <!-- Must exist from page load so screen readers announce later changes. -->
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section id="results" aria-label="Results"></section>
+  </main>
+</body>
+</html>
