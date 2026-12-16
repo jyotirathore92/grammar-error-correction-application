@@ -1,0 +1,91 @@
+"""Web layer: routes, validation and error handling. Contains no NLP logic."""
+from pathlib import Path
+
+from flask import Flask, abort, jsonify, request
+from werkzeug.exceptions import BadRequest, HTTPException, RequestEntityTooLarge
+
+from backend.nlp.stub_engine import StubEngine
+
+FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
+
+MAX_CHARACTERS = 5000
+# In bytes. An emoji can take 12 bytes in escaped JSON, so 5,000 need about 60 KB.
+MAX_BODY_BYTES = 64 * 1024
+TOO_LONG = f"The text is too long. The limit is {MAX_CHARACTERS:,} characters."
+
+
+def read_text():
+    """Return the "text" value of the current request, or abort with a clear message.
+
+    abort() raises an exception, so nothing after it runs. The handlers below
+    turn that exception into the JSON reply.
+    """
+    if not request.is_json:
+        abort(415, "Send the text as JSON, with Content-Type: application/json.")
+    try:
+        data = request.get_json()
+    except RequestEntityTooLarge:
+        abort(413, TOO_LONG)
+    except BadRequest:
+        abort(400, "The request body is not valid JSON.")
+
+    if not isinstance(data, dict):
+        abort(400, 'Send a JSON object, such as {"text": "Your sentence."}.')
+    text = data.get("text")
+    if not isinstance(text, str):
+        abort(400, 'The "text" field is missing or is not text.')
+    if not text.strip():
+        abort(400, "Please enter some text to check.")
+    if len(text) > MAX_CHARACTERS:
+        abort(413, TOO_LONG)
+    return text
+
+
+def register_error_handlers(app):
+    """Make every failure return {"error": "message"}."""
+
+    @app.errorhandler(HTTPException)
+    def handle_http_error(error):
+        """Handle abort() and Flask's own errors, such as 404 for an unknown URL."""
+        return jsonify(error=error.description), error.code
+
+    @app.errorhandler(Exception)
+    def handle_unexpected_error(error):
+        """Handle bugs: full details go to the server log, never to the user."""
+        app.logger.exception("Unexpected error")
+        return jsonify(error="Something went wrong on the server. Please try again."), 500
+
+
+def create_app(engine=None):
+    """Build the app around a grammar engine.
+
+    The engine is passed in, like constructor injection in Spring, so tests can
+    supply a fake one. It must stay optional: the "flask run" command calls this
+    function without arguments. The routes start using it in step 5.
+    """
+    if engine is None:
+        engine = StubEngine()  # Placeholder. Task 2B puts the real engine here.
+
+    # static_url_path="" serves frontend files from the root, e.g. /style.css.
+    app = Flask(__name__, static_folder=FRONTEND, static_url_path="")
+    # Flask rejects a larger body before parsing it.
+    app.config["MAX_CONTENT_LENGTH"] = MAX_BODY_BYTES
+    register_error_handlers(app)
+
+    @app.get("/")
+    def index():
+        """Serve the web page. Gives a 404 if frontend/ is missing."""
+        return app.send_static_file("index.html")
+
+    @app.get("/health")
+    def health():
+        """Report that the server is running, without touching the engine."""
+        return jsonify(status="ok")
+
+    @app.post("/correct")
+    def correct():
+        """Check the submitted text. Temporary: only validates it until step 5."""
+        read_text()
+        return jsonify(results=[])
+
+    return app
