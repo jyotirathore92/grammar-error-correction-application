@@ -2,11 +2,8 @@
 
 It lets us build and test the API before the real engine exists (Task 2B).
 """
+from backend.nlp.categories import AGREEMENT, ARTICLE, PREPOSITION
 from backend.nlp.engine import GrammarError, SentenceResult, apply_errors
-
-AGREEMENT = "Subject-verb agreement"
-ARTICLE = "Article/determiner"
-PREPOSITION = "Preposition"
 
 # sentence -> edits, in order: (start, end, replacement, category, explanation)
 FIXED_ANSWERS = {

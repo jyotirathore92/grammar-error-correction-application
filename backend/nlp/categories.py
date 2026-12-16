@@ -1,0 +1,70 @@
+"""Finds the changes between a sentence and its correction, and names each mistake."""
+from dataclasses import dataclass
+from functools import lru_cache
+
+import errant
+
+AGREEMENT = "Subject-verb agreement"
+TENSE = "Verb tense and aspect"
+ARTICLE = "Article and determiner"
+PREPOSITION = "Preposition"
+PRONOUN = "Pronoun agreement"
+WORD_ORDER = "Word order"
+NOUN_NUMBER = "Singular/plural noun"
+OTHER = "Other"
+
+# ERRANT's codes, without the first letter, and the assignment's names for them.
+CATEGORIES = {
+    "VERB:SVA": AGREEMENT,
+    "VERB:TENSE": TENSE,
+    "VERB:FORM": TENSE,
+    "DET": ARTICLE,
+    "PREP": PREPOSITION,
+    "PRON": PRONOUN,
+    "WO": WORD_ORDER,
+    "NOUN:NUM": NOUN_NUMBER,
+}
+
+POSSESSIVES = {"my", "your", "his", "her", "its", "our", "their"}
+PRONOUNS = POSSESSIVES | {
+    "i", "me", "you", "he", "him", "she", "it", "we", "us", "they", "them"}
+
+
+@dataclass(frozen=True)
+class LabelledEdit:
+    """One change: the wrong words, the new words, ERRANT's code and our category."""
+
+    original: str
+    replacement: str
+    errant_type: str
+    category: str
+
+
+@lru_cache(maxsize=1)
+def get_annotator():
+    """Load ERRANT on first use, then reuse it. It loads its own full spaCy model."""
+    return errant.load("en")
+
+
+def get_category(errant_type, original, replacement):
+    """Turn an ERRANT code such as "R:VERB:SVA" into one of our category names."""
+    # The first letter says Missing, Replaced or Unnecessary, not the kind of mistake.
+    code = errant_type.split(":", 1)[-1]
+    # ERRANT puts "their -> her" under DET, like "a -> the", but it is a pronoun mistake.
+    if (code == "DET" and original.lower() in PRONOUNS
+            and replacement.lower() in POSSESSIVES):
+        return PRONOUN
+    return CATEGORIES.get(code, OTHER)
+
+
+def find_edits(source, target):
+    """Return the labelled changes that turn source into target."""
+    annotator = get_annotator()
+    # tokenise=True separates punctuation. Otherwise "go." would count as one word.
+    before = annotator.parse(source, tokenise=True)
+    after = annotator.parse(target, tokenise=True)
+    return [
+        LabelledEdit(edit.o_str, edit.c_str, edit.type,
+                     get_category(edit.type, edit.o_str, edit.c_str))
+        for edit in annotator.annotate(before, after)
+    ]

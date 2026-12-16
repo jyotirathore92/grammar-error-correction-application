@@ -1,15 +1,18 @@
-"""Inspects, tidies and cleans the dataset, and saves the findings. Run with: python -m dataset.prepare"""
+"""Inspects, tidies, cleans and labels the dataset, and saves the findings. Run with: python -m dataset.prepare"""
 import re
+from collections import Counter
 from difflib import SequenceMatcher
 from pathlib import Path
 
 import pandas as pd
 
+from backend.nlp.categories import CATEGORIES, OTHER, find_edits
 from backend.nlp.preprocess import split_sentences
 from dataset.download import load_raw
 
 FINDINGS = Path(__file__).resolve().parent.parent / "docs" / "dataset-findings.md"
 SEED = 42  # Fixed, so that every run picks the same random rows.
+MIN_PEOPLE = 2  # A type of mistake counts if at least this many of the 4 people fixed it.
 
 # The dataset puts spaces around punctuation and uses some odd characters. These rules
 # are applied in order and never touch a word, its form, its case or the word order.
@@ -126,11 +129,70 @@ def keep_single_sentences(cleaned):
     return single, lines
 
 
+def label(single):
+    """Add each sentence's labelled edits, and the types of mistake people agreed on."""
+    labelled = single.copy()
+    # One list of edits per person, in the same order as the targets.
+    labelled["edits"] = [
+        [find_edits(row.source, target) for target in row.targets]
+        for row in single.itertuples()
+    ]
+    labelled["categories"] = labelled.edits.map(agreed_categories)
+    return labelled
+
+
+def agreed_categories(edits_per_person):
+    """Return the types that at least MIN_PEOPLE fixed, each counted once per sentence."""
+    people = Counter()
+    for edits in edits_per_person:
+        # A set, so that one person fixing two articles still counts as one person.
+        people.update({edit.category for edit in edits})
+    return sorted(category for category, count in people.items() if count >= MIN_PEOPLE)
+
+
+def find_example(rows, category):
+    """Return a sentence and its change, preferring the change most people agreed on."""
+    def top_change(row):
+        changes = Counter()
+        for edits in row.edits:
+            # dict.fromkeys: each person counts once, in a fixed order on every run.
+            changes.update(dict.fromkeys((edit.original, edit.replacement)
+                                         for edit in edits if edit.category == category)
+                           .keys())
+        return changes.most_common(1)[0]
+
+    # Of the equally agreed ones, the shortest sentence is the easiest to read.
+    best = max(rows.itertuples(), key=lambda row: (top_change(row)[1], -len(row.source)))
+    (original, replacement), _ = top_change(best)
+    return best.source, f"{original or '(missing)'} → {replacement or '(removed)'}"
+
+
+def count_categories(labelled):
+    """Return Markdown lines with the number of sentences that have each type."""
+    lines = ["", "## Types of mistake", "",
+             f"A type counts once per sentence, if at least {MIN_PEOPLE} of the 4 people "
+             "fixed it. A sentence can have several types, so the percentages add up to "
+             "more than 100.", "",
+             "| Type | Sentences | Percent | Example sentence | Change |",
+             "|---|---|---|---|---|"]
+    names = dict.fromkeys([*CATEGORIES.values(), OTHER])  # Each name once, in order.
+    tables = {name: labelled[labelled.categories.map(lambda found: name in found)]
+              for name in names}
+    for name, rows in sorted(tables.items(), key=lambda item: -len(item[1])):
+        sentence, change = find_example(rows, name)
+        lines.append(f"| {name} | {len(rows)} | {len(rows) / len(labelled):.1%} "
+                     f"| {sentence} | {change} |")
+    none = (labelled.categories.str.len() == 0).sum()
+    return lines + ["", f"Sentences with no agreed type: {none}"]
+
+
 def main():
     raw = load_raw()
     cleaned, cleaning = clean(raw)
-    _, preprocessing = keep_single_sentences(cleaned)  # Step 4 will use the rows.
-    lines = ["# Dataset findings", "", *inspect(raw), *cleaning, *preprocessing]
+    single, preprocessing = keep_single_sentences(cleaned)
+    labelled = label(single)
+    lines = ["# Dataset findings", "", *inspect(raw), *cleaning, *preprocessing,
+             *count_categories(labelled)]
     text = "\n".join(lines) + "\n"
     FINDINGS.parent.mkdir(exist_ok=True)
     FINDINGS.write_text(text, encoding="utf-8")
