@@ -2,3 +2,6 @@
 .venv/
 __pycache__/
 .pytest_cache/
+
+# Downloaded automatically by dataset/download.py
+data/raw/
