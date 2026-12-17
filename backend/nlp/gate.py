@@ -1,0 +1,113 @@
+"""Decides which of the suggested edits to accept. This is what prevents overcorrection."""
+from dataclasses import dataclass
+
+from backend.nlp.categories import OTHER
+from backend.nlp.edits import Edit
+
+
+@dataclass(frozen=True)
+class Candidate:
+    """A suggested edit, with LanguageTool's explanation if it suggests the same change."""
+
+    edit: Edit
+    message: str | None
+
+    @property
+    def is_supported(self):
+        """Say whether LanguageTool agrees."""
+        return self.message is not None
+
+
+@dataclass(frozen=True)
+class Decision:
+    """A candidate with its score, and whether we accept it."""
+
+    candidate: Candidate
+    score: float
+    is_accepted: bool
+
+
+class Gate:
+    """Accepts an edit only if T5 finds the sentence clearly more likely with it."""
+
+    def __init__(self, t5, cutoff, supported_cutoff):
+        """Set the lowest accepted scores.
+
+        supported_cutoff is for edits that LanguageTool agrees with. It can be lower,
+        because a rule and a model then point to the same change.
+        """
+        self.t5 = t5
+        self.cutoff = cutoff
+        self.supported_cutoff = supported_cutoff
+
+    def decide(self, source, candidates):
+        """Score every candidate and return the decisions."""
+        scores = self.score_edits(source, [candidate.edit for candidate in candidates])
+        return [
+            Decision(candidate, score, score >= (
+                self.supported_cutoff if candidate.is_supported else self.cutoff))
+            for candidate, score in zip(candidates, scores)
+        ]
+
+    def score_edits(self, source, edits):
+        """Return how much less likely the sentence becomes when each edit is left out.
+
+        We leave an edit out, instead of testing it alone, because edits can depend on
+        each other: in "Me and him is going", "are" is only right next to the others.
+        """
+        if not edits:
+            return []
+        without = [[other for other in edits if other is not edit] for edit in edits]
+        versions = [source.apply(selection)[0] for selection in [edits, *without]]
+        complete, *rest = self.t5.score(source.text, versions)
+        return [complete - score for score in rest]
+
+
+def collect_candidates(source, suggestion, problems, t5):
+    """Combine the edits of T5 and LanguageTool, without the category Other.
+
+    T5's edits come first, because it reads the whole sentence. LanguageTool adds edits
+    where T5 changed nothing. suggestion is None if T5 is not used.
+    """
+    edits = keep_grammar(source.find_edits(suggestion)) if suggestion else []
+    for problem in problems:
+        options = [keep_grammar(source.find_edits(text))
+                   for text in get_versions(source, problem)]
+        options = [option for option in options
+                   if option and not any(overlap(new, old) for new in option for old in edits)]
+        if options:
+            # LanguageTool's first replacement is not always right, so T5 chooses.
+            versions = [source.apply([*edits, *option])[0] for option in options]
+            scores = t5.score(source.text, versions)
+            edits += options[scores.index(max(scores))]
+    return [Candidate(edit, find_message(source, edit, problems)) for edit in edits]
+
+
+def keep_grammar(edits):
+    """Drop rewording, punctuation and everything else that is not a named mistake."""
+    return [edit for edit in edits if edit.category != OTHER]
+
+
+def get_versions(source, problem):
+    """Return the sentence once for each of LanguageTool's replacements."""
+    return [source.text[:problem.start] + replacement + source.text[problem.end:]
+            for replacement in problem.replacements]
+
+
+def overlap(one, other):
+    """Say whether two edits change the same words, or add words at the same place."""
+    return (one.first < other.last and other.first < one.last) or (
+        (one.first, one.last) == (other.first, other.last))
+
+
+def find_message(source, edit, problems):
+    """Return LanguageTool's message if one of its replacements makes the same change.
+
+    Flagging the same words is not enough: it may only want a capital letter there.
+    """
+    change = (edit.first, edit.last, edit.replacement)
+    for problem in problems:
+        for text in get_versions(source, problem):
+            if change in [(e.first, e.last, e.replacement) for e in source.find_edits(text)]:
+                return problem.message
+    return None

@@ -44,6 +44,26 @@ class T5Corrector:
             raise ValueError("T5 did not finish its answer.")
         return self.tokenizer.decode(output, skip_special_tokens=True)
 
+    @torch.inference_mode()
+    def score(self, sentence, versions):
+        """Return how likely T5 finds each version as the correction of the sentence.
+
+        A score is the sum of the log probabilities of the version's tokens. It is
+        0 or less, and closer to 0 means more likely.
+        """
+        inputs = self.tokenizer(PREFIX + sentence, return_tensors="pt")
+        targets = self.tokenizer(versions, return_tensors="pt", padding=True)
+        count = len(versions)
+        logits = self.model(
+            input_ids=inputs.input_ids.expand(count, -1),
+            attention_mask=inputs.attention_mask.expand(count, -1),
+            labels=targets.input_ids,
+        ).logits
+        # For every position, pick the log probability of the token that is really there.
+        chosen = logits.log_softmax(-1).gather(-1, targets.input_ids.unsqueeze(-1)).squeeze(-1)
+        # Shorter versions were padded to equal length; the mask leaves the padding out.
+        return (chosen * targets.attention_mask).sum(-1).tolist()
+
 
 @dataclass(frozen=True)
 class RuleMatch:
