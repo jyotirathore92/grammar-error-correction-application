@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-17T17:51:51+00:00",
+  "git_commit": "5dc4525337784b90793209be90f5d12658c07814",
+  "cutoffs": {
+    "cutoff": -1.0,
+    "supported_cutoff": -1.5
+  },
+  "t5_model": "vennify/t5-base-grammar-correction",
+  "t5_revision": "9e4a09d21dca1072a69302df9261289d03c3ed78",
+  "language_tool": "6.8",
+  "python": "3.13.0",
+  "packages": {
+    "errant": "3.0.2",
+    "language_tool_python": "3.4.0",
+    "spacy": "3.8.21",
+    "torch": "2.15.0",
+    "transformers": "5.27.1"
+  }
+}

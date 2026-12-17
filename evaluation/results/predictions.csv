@@ -1,0 +1,421 @@
+set,id,mode,output,output_categories,seconds
+test,1,change_nothing,She eat food.,,0.0
+test,2,change_nothing,SHE PULL OUT OF RACE.,,0.0
+test,3,change_nothing,I'll meat you.,,0.0
+test,4,change_nothing,I didn't knew it was a holiday.,,0.0
+test,5,change_nothing,He watch a movie everday.,,0.0
+test,6,change_nothing,He create a mobile ap.,,0.0
+test,7,change_nothing,She have a pet.,,0.0
+test,8,change_nothing,She went to office.,,0.0
+test,9,change_nothing,Her family is visit.,,0.0
+test,10,change_nothing,Winter is come.,,0.0
+test,11,change_nothing,I need a new laptops.,,0.0
+test,12,change_nothing,ICICI Bank revise FD interest rate.,,0.0
+test,13,change_nothing,Tomorrow is childrens' day.,,0.0
+test,14,change_nothing,It is my birthday yesterday.,,0.0
+test,15,change_nothing,What's is your name?,,0.0
+test,16,change_nothing,This is NLP App assignment.,,0.0
+test,17,change_nothing,I loves travelling.,,0.0
+test,18,change_nothing,What are you favourite food?,,0.0
+test,19,change_nothing,I'm am going New Zealand.,,0.0
+test,20,change_nothing,My fav colour is blue.,,0.0
+test,21,change_nothing,My kids toys are everywhere.,,0.0
+test,22,change_nothing,I like to sit on couch.,,0.0
+test,23,change_nothing,I like rains.,,0.0
+test,24,change_nothing,My exam are coming.,,0.0
+test,25,change_nothing,I love Indian food.,,0.0
+test,26,change_nothing,I want to travel world.,,0.0
+test,27,change_nothing,She bring me cookies.,,0.0
+test,28,change_nothing,She was laying on the floors.,,0.0
+test,29,change_nothing,Lets go for a walk.,,0.0
+test,30,change_nothing,I plays the piano.,,0.0
+test,31,change_nothing,I went to Madeira.,,0.0
+test,32,change_nothing,Can you pass me spoon?,,0.0
+test,33,change_nothing,Which clothes is this?,,0.0
+test,34,change_nothing,Nature is heaven.,,0.0
+test,35,change_nothing,She buyed me flower.,,0.0
+test,36,change_nothing,I am scared of height.,,0.0
+test,37,change_nothing,I like swimming.,,0.0
+test,38,change_nothing,Some friendship lasts longer.,,0.0
+test,39,change_nothing,I brings happiness.,,0.0
+test,40,change_nothing,"Good morning, sunshine.",,0.0
+test,41,change_nothing,Its very cold outside.,,0.0
+test,42,change_nothing,I'm in love.,,0.0
+test,43,change_nothing,I busy.,,0.0
+test,44,change_nothing,Less is more.,,0.0
+test,45,change_nothing,Him will eat later.,,0.0
+test,46,change_nothing,Sarah forgot his laptop at home before leaving for work.,,0.0
+test,47,change_nothing,John and David prepared the slides herself.,,0.0
+test,48,change_nothing,"Everyone should bring their own laptop, shouldn't he?",,0.0
+test,49,change_nothing,I every morning drink coffee before starting work.,,0.0
+test,50,change_nothing,She explained me the problem yesterday.,,0.0
+test,51,change_nothing,We discussed yesterday about the new project.,,0.0
+test,52,change_nothing,I will meet you on Monday at the office in 10 AM.,,0.0
+test,53,change_nothing,She is very good in solving complex technical problems.,,0.0
+test,54,change_nothing,I usually start my day with a cup of coffee and a quick review of my emails.,,0.0
+test,55,change_nothing,Have you finished preparing the presentation for tomorrow's client meeting?,,0.0
+test,56,change_nothing,Sarah and Michael are planning to visit London during the Christmas holidays.,,0.0
+test,57,change_nothing,"Although the project was challenging, the team successfully delivered everything on time.",,0.0
+test,58,change_nothing,Could you please let me know if there are any updates regarding the deployment?,,0.0
+test,59,change_nothing,My manager asked me to review the requirements before discussing them with the development team.,,0.0
+test,60,change_nothing,"The application processes customer requests, validates the information, and generates a detailed report automatically.",,0.0
+brief,1,change_nothing,She go to college every day.,,0.0
+brief,2,change_nothing,He have completed the assignment.,,0.0
+brief,3,change_nothing,They was playing cricket.,,0.0
+brief,4,change_nothing,I am interested on NLP.,,0.0
+brief,5,change_nothing,Each student have submitted the report.,,0.0
+brief,6,change_nothing,The results of the experiment is significant.,,0.0
+brief,7,change_nothing,She discussed about the research proposal.,,0.0
+brief,8,change_nothing,He bought an university book.,,0.0
+brief,9,change_nothing,I have seen him yesterday.,,0.0
+brief,10,change_nothing,The students completed their assignments.,,0.0
+test,1,raw_t5,She eats food.,,0.329
+test,2,raw_t5,SHE PULLS OUT OF RACE.,,0.532
+test,3,raw_t5,I'll meat you.,,0.348
+test,4,raw_t5,I didn't know it was a holiday.,,0.548
+test,5,raw_t5,He watches a movie every day.,,0.449
+test,6,raw_t5,He created a mobile app.,,0.374
+test,7,raw_t5,She has a pet.,,0.337
+test,8,raw_t5,She went to office.,,0.29
+test,9,raw_t5,Her family is visiting.,,0.384
+test,10,raw_t5,Winter is coming.,,0.257
+test,11,raw_t5,I need a new laptop.,,0.421
+test,12,raw_t5,ICICI Bank revise FD interest rate.,,0.586
+test,13,raw_t5,Tomorrow is children's day.,,0.383
+test,14,raw_t5,It is my birthday yesterday.,,0.364
+test,15,raw_t5,What's your name?,,0.468
+test,16,raw_t5,This is an NLP App assignment.,,0.433
+test,17,raw_t5,I love travelling.,,0.266
+test,18,raw_t5,What is your favourite food?,,0.296
+test,19,raw_t5,I'm going to New Zealand.,,0.371
+test,20,raw_t5,My favorite colour is blue.,,0.413
+test,21,raw_t5,My kids toys are everywhere.,,0.376
+test,22,raw_t5,I like to sit on the couch.,,0.425
+test,23,raw_t5,I like rains.,,0.305
+test,24,raw_t5,My exam is coming.,,0.294
+test,25,raw_t5,I love Indian food.,,0.341
+test,26,raw_t5,I want to travel the world.,,0.485
+test,27,raw_t5,She brings me cookies.,,0.254
+test,28,raw_t5,She was laying on the floors.,,0.37
+test,29,raw_t5,Let's go for a walk.,,0.412
+test,30,raw_t5,I play the piano.,,0.302
+test,31,raw_t5,I went to Madeira.,,0.319
+test,32,raw_t5,Can you pass me a spoon?,,0.39
+test,33,raw_t5,Which clothes is this?,,0.27
+test,34,raw_t5,Nature is heaven.,,0.258
+test,35,raw_t5,She bought me flowers.,,0.342
+test,36,raw_t5,I am scared of height.,,0.336
+test,37,raw_t5,I like swimming.,,0.326
+test,38,raw_t5,Some friendship lasts longer.,,0.376
+test,39,raw_t5,I bring happiness.,,0.298
+test,40,raw_t5,"Good morning, sunshine.",,0.243
+test,41,raw_t5,It is very cold outside.,,0.336
+test,42,raw_t5,I'm in love.,,0.385
+test,43,raw_t5,I am busy.,,0.301
+test,44,raw_t5,Less is more.,,0.306
+test,45,raw_t5,Him will eat later.,,0.344
+test,46,raw_t5,Sarah forgot his laptop at home before leaving for work.,,0.542
+test,47,raw_t5,John and David prepared the slides herself.,,0.474
+test,48,raw_t5,"Everyone should bring their own laptop, shouldn't he?",,0.613
+test,49,raw_t5,I drink coffee every morning before starting work.,,0.487
+test,50,raw_t5,She explained me the problem yesterday.,,0.39
+test,51,raw_t5,We discussed yesterday about the new project.,,0.373
+test,52,raw_t5,I will meet you on Monday at the office in 10 AM.,,0.627
+test,53,raw_t5,She is very good at solving complex technical problems.,,0.475
+test,54,raw_t5,I usually start my day with a cup of coffee and a quick review of my emails.,,0.927
+test,55,raw_t5,Have you finished preparing the presentation for tomorrow's client meeting?,,0.637
+test,56,raw_t5,Sarah and Michael are planning to visit London during the Christmas holidays.,,0.573
+test,57,raw_t5,"Although the project was challenging, the team successfully delivered everything on time.",,0.702
+test,58,raw_t5,Could you please let me know if there are any updates regarding the deployment?,,0.722
+test,59,raw_t5,My manager asked me to review the requirements before discussing them with the development team.,,0.911
+test,60,raw_t5,"The application processes customer requests, validates the information, and generates a detailed report automatically.",,0.919
+brief,1,raw_t5,She goes to college every day.,,0.331
+brief,2,raw_t5,He has completed the assignment.,,0.307
+brief,3,raw_t5,They were playing cricket.,,0.3
+brief,4,raw_t5,I am interested in NLP.,,0.369
+brief,5,raw_t5,Each student has submitted the report.,,0.382
+brief,6,raw_t5,The results of the experiment are significant.,,0.374
+brief,7,raw_t5,She discussed the research proposal.,,0.343
+brief,8,raw_t5,He bought an university book.,,0.359
+brief,9,raw_t5,I have seen him yesterday.,,0.373
+brief,10,raw_t5,The students completed their assignments.,,0.294
+test,1,languagetool,She eats food.,Subject-verb agreement,0.121
+test,2,languagetool,SHE PULLS OUT OF RACE.,Subject-verb agreement,0.083
+test,3,languagetool,I'll meat you.,,0.167
+test,4,languagetool,I didn't know it was a holiday.,Verb tense and aspect,0.08
+test,5,languagetool,He watches a movie everyday.,Subject-verb agreement; Spelling,0.088
+test,6,languagetool,He creates a mobile ap.,Subject-verb agreement,0.058
+test,7,languagetool,She has a pet.,Subject-verb agreement,0.058
+test,8,languagetool,She went to office.,,0.034
+test,9,languagetool,Her family is visit.,,0.051
+test,10,languagetool,Winter is come.,,0.051
+test,11,languagetool,I need a new laptop.,Singular/plural noun,0.051
+test,12,languagetool,ICICI Bank revise FD interest rate.,,0.067
+test,13,languagetool,Tomorrow is children' day.,Spelling,0.084
+test,14,languagetool,It is my birthday yesterday.,,0.035
+test,15,languagetool,What is your name?,Spelling,0.052
+test,16,languagetool,This is NLP App assignment.,,0.055
+test,17,languagetool,I loves travelling.,,0.046
+test,18,languagetool,What are you favourite food?,,0.09
+test,19,languagetool,I am going New Zealand.,Spelling,0.052
+test,20,languagetool,My fav colour is blue.,,0.056
+test,21,languagetool,My kids toys are everywhere.,,0.032
+test,22,languagetool,I like to sit on couch.,,0.028
+test,23,languagetool,I like rains.,,0.047
+test,24,languagetool,My exam is coming.,Subject-verb agreement,0.053
+test,25,languagetool,I love Indian food.,,0.042
+test,26,languagetool,I want to travel world.,,0.046
+test,27,languagetool,She brings me cookies.,Subject-verb agreement,0.057
+test,28,languagetool,She was laying on the floors.,,0.05
+test,29,languagetool,Lets go for a walk.,,0.073
+test,30,languagetool,I play the piano.,Subject-verb agreement,0.062
+test,31,languagetool,I went to Madeira.,,0.029
+test,32,languagetool,Can you pass me spoon?,,0.041
+test,33,languagetool,Which clothes is this?,,0.046
+test,34,languagetool,Nature is heaven.,,0.046
+test,35,languagetool,She bought me flower.,Verb tense and aspect,0.07
+test,36,languagetool,I am scared of height.,,0.039
+test,37,languagetool,I like swimming.,,0.045
+test,38,languagetool,Some friendship lasts longer.,,0.049
+test,39,languagetool,I bring happiness.,Subject-verb agreement,0.034
+test,40,languagetool,"Good morning, sunshine.",,0.04
+test,41,languagetool,Its very cold outside.,,0.051
+test,42,languagetool,I'm in love.,,0.027
+test,43,languagetool,I busy.,,0.047
+test,44,languagetool,Less is more.,,0.071
+test,45,languagetool,Him will eat later.,,0.053
+test,46,languagetool,Sarah forgot his laptop at home before leaving for work.,,0.038
+test,47,languagetool,John and David prepared the slides herself.,,0.067
+test,48,languagetool,"Everyone should bring their own laptop, shouldn't he?",,0.037
+test,49,languagetool,If every morning drink coffee before starting work.,Spelling,0.086
+test,50,languagetool,She explained to me the problem yesterday.,Preposition,0.048
+test,51,languagetool,We discussed yesterday about the new project.,,0.037
+test,52,languagetool,I will meet you on Monday at the office in 10 AM.,,0.048
+test,53,languagetool,She is very good at solving complex technical problems.,Preposition,0.056
+test,54,languagetool,I usually start my day with a cup of coffee and a quick review of my emails.,,0.057
+test,55,languagetool,Have you finished preparing the presentation for tomorrow's client meeting?,,0.04
+test,56,languagetool,Sarah and Michael are planning to visit London during the Christmas holidays.,,0.049
+test,57,languagetool,"Although the project was challenging, the team successfully delivered everything on time.",,0.049
+test,58,languagetool,Could you please let me know if there are any updates regarding the deployment?,,0.049
+test,59,languagetool,My manager asked me to review the requirements before discussing them with the development team.,,0.035
+test,60,languagetool,"The application processes customer requests, validates the information, and generates a detailed report automatically.",,0.055
+brief,1,languagetool,She goes to college every day.,Subject-verb agreement,0.055
+brief,2,languagetool,He has completed the assignment.,Subject-verb agreement,0.062
+brief,3,languagetool,They are playing cricket.,Verb tense and aspect,0.038
+brief,4,languagetool,I am interested on NLP.,,0.051
+brief,5,languagetool,Each student have submitted the report.,,0.048
+brief,6,languagetool,The results of the experiment are significant.,Subject-verb agreement,0.051
+brief,7,languagetool,She discussed the research proposal.,Preposition,0.076
+brief,8,languagetool,He bought a university book.,Article and determiner,0.061
+brief,9,languagetool,I have seen him yesterday.,,0.026
+brief,10,languagetool,The students completed their assignments.,,0.042
+test,1,t5,She eats food.,Subject-verb agreement,0.337
+test,2,t5,SHE PULLS OUT OF RACE.,Subject-verb agreement,0.389
+test,3,t5,I'll meat you.,,0.348
+test,4,t5,I didn't know it was a holiday.,Verb tense and aspect,0.549
+test,5,t5,He watches a movie every day.,Subject-verb agreement; Spelling,0.448
+test,6,t5,He created a mobile app.,Verb tense and aspect; Spelling,0.38
+test,7,t5,She has a pet.,Subject-verb agreement,0.35
+test,8,t5,She went to office.,,0.304
+test,9,t5,Her family is visiting.,Verb tense and aspect,0.378
+test,10,t5,Winter is coming.,Verb tense and aspect,0.266
+test,11,t5,I need a new laptop.,Singular/plural noun,0.416
+test,12,t5,ICICI Bank revise FD interest rate.,,0.577
+test,13,t5,Tomorrow is childrens' day.,,0.381
+test,14,t5,It is my birthday yesterday.,,0.351
+test,15,t5,What's is your name?,,0.508
+test,16,t5,This is an NLP App assignment.,Article and determiner,0.428
+test,17,t5,I loves travelling.,,0.262
+test,18,t5,What is your favourite food?,Subject-verb agreement; Pronoun agreement,0.315
+test,19,t5,I'm going to New Zealand.,Verb tense and aspect; Preposition,0.377
+test,20,t5,My fav colour is blue.,,0.411
+test,21,t5,My kids toys are everywhere.,,0.387
+test,22,t5,I like to sit on the couch.,Article and determiner,0.417
+test,23,t5,I like rains.,,0.296
+test,24,t5,My exam is coming.,Subject-verb agreement,0.297
+test,25,t5,I love Indian food.,,0.397
+test,26,t5,I want to travel the world.,Article and determiner,0.419
+test,27,t5,She brings me cookies.,Subject-verb agreement,0.269
+test,28,t5,She was laying on the floors.,,0.378
+test,29,t5,Lets go for a walk.,,0.419
+test,30,t5,I play the piano.,Subject-verb agreement,0.308
+test,31,t5,I went to Madeira.,,0.351
+test,32,t5,Can you pass me a spoon?,Article and determiner,0.394
+test,33,t5,Which clothes is this?,,0.267
+test,34,t5,Nature is heaven.,,0.264
+test,35,t5,She bought me flowers.,Verb tense and aspect; Singular/plural noun,0.355
+test,36,t5,I am scared of height.,,0.431
+test,37,t5,I like swimming.,,0.26
+test,38,t5,Some friendship lasts longer.,,0.374
+test,39,t5,I bring happiness.,Subject-verb agreement,0.305
+test,40,t5,"Good morning, sunshine.",,0.27
+test,41,t5,It very cold outside.,Pronoun agreement,0.346
+test,42,t5,I'm in love.,,0.406
+test,43,t5,I busy.,,0.299
+test,44,t5,Less is more.,,0.335
+test,45,t5,Him will eat later.,,0.359
+test,46,t5,Sarah forgot his laptop at home before leaving for work.,,0.543
+test,47,t5,John and David prepared the slides herself.,,0.485
+test,48,t5,"Everyone should bring their own laptop, shouldn't he?",,0.64
+test,49,t5,I drink coffee every morning before starting work.,Word order,0.527
+test,50,t5,She explained me the problem yesterday.,,0.405
+test,51,t5,We discussed yesterday about the new project.,,0.379
+test,52,t5,I will meet you on Monday at the office in 10 AM.,,0.65
+test,53,t5,She is very good at solving complex technical problems.,Preposition,0.483
+test,54,t5,I usually start my day with a cup of coffee and a quick review of my emails.,,0.882
+test,55,t5,Have you finished preparing the presentation for tomorrow's client meeting?,,0.702
+test,56,t5,Sarah and Michael are planning to visit London during the Christmas holidays.,,0.596
+test,57,t5,"Although the project was challenging, the team successfully delivered everything on time.",,0.716
+test,58,t5,Could you please let me know if there are any updates regarding the deployment?,,0.731
+test,59,t5,My manager asked me to review the requirements before discussing them with the development team.,,0.789
+test,60,t5,"The application processes customer requests, validates the information, and generates a detailed report automatically.",,0.976
+brief,1,t5,She goes to college every day.,Subject-verb agreement,0.351
+brief,2,t5,He has completed the assignment.,Subject-verb agreement,0.332
+brief,3,t5,They were playing cricket.,Subject-verb agreement,0.318
+brief,4,t5,I am interested in NLP.,Preposition,0.378
+brief,5,t5,Each student has submitted the report.,Subject-verb agreement,0.39
+brief,6,t5,The results of the experiment are significant.,Subject-verb agreement,0.396
+brief,7,t5,She discussed the research proposal.,Preposition,0.35
+brief,8,t5,He bought an university book.,,0.34
+brief,9,t5,I have seen him yesterday.,,0.388
+brief,10,t5,The students completed their assignments.,,0.379
+test,1,hybrid_no_gate,She eats food.,Subject-verb agreement,0.419
+test,2,hybrid_no_gate,SHE PULLS OUT OF RACE.,Subject-verb agreement,0.441
+test,3,hybrid_no_gate,I'll meat you.,,0.428
+test,4,hybrid_no_gate,I didn't know it was a holiday.,Verb tense and aspect,0.594
+test,5,hybrid_no_gate,He watches a movie every day.,Subject-verb agreement; Spelling,0.456
+test,6,hybrid_no_gate,He created a mobile app.,Verb tense and aspect; Spelling,0.479
+test,7,hybrid_no_gate,She has a pet.,Subject-verb agreement,0.455
+test,8,hybrid_no_gate,She went to office.,,0.336
+test,9,hybrid_no_gate,Her family is visiting.,Verb tense and aspect,0.408
+test,10,hybrid_no_gate,Winter is coming.,Verb tense and aspect,0.314
+test,11,hybrid_no_gate,I need a new laptop.,Singular/plural noun,0.472
+test,12,hybrid_no_gate,ICICI Bank revise FD interest rate.,,0.633
+test,13,hybrid_no_gate,Tomorrow is children' day.,Spelling,0.524
+test,14,hybrid_no_gate,It is my birthday yesterday.,,0.38
+test,15,hybrid_no_gate,What is your name?,Spelling,0.519
+test,16,hybrid_no_gate,This is an NLP App assignment.,Article and determiner,0.463
+test,17,hybrid_no_gate,I loves travelling.,,0.284
+test,18,hybrid_no_gate,What is your favourite food?,Subject-verb agreement; Pronoun agreement,0.363
+test,19,hybrid_no_gate,I'm going to New Zealand.,Verb tense and aspect; Preposition,0.436
+test,20,hybrid_no_gate,My fav colour is blue.,,0.542
+test,21,hybrid_no_gate,My kids toys are everywhere.,,0.425
+test,22,hybrid_no_gate,I like to sit on the couch.,Article and determiner,0.462
+test,23,hybrid_no_gate,I like rains.,,0.329
+test,24,hybrid_no_gate,My exam is coming.,Subject-verb agreement,0.356
+test,25,hybrid_no_gate,I love Indian food.,,0.375
+test,26,hybrid_no_gate,I want to travel the world.,Article and determiner,0.449
+test,27,hybrid_no_gate,She brings me cookies.,Subject-verb agreement,0.299
+test,28,hybrid_no_gate,She was laying on the floors.,,0.436
+test,29,hybrid_no_gate,Lets go for a walk.,,0.525
+test,30,hybrid_no_gate,I play the piano.,Subject-verb agreement,0.328
+test,31,hybrid_no_gate,I went to Madeira.,,0.376
+test,32,hybrid_no_gate,Can you pass me a spoon?,Article and determiner,0.438
+test,33,hybrid_no_gate,Which clothes is this?,,0.309
+test,34,hybrid_no_gate,Nature is heaven.,,0.322
+test,35,hybrid_no_gate,She bought me flowers.,Verb tense and aspect; Singular/plural noun,0.43
+test,36,hybrid_no_gate,I am scared of height.,,0.395
+test,37,hybrid_no_gate,I like swimming.,,0.287
+test,38,hybrid_no_gate,Some friendship lasts longer.,,0.439
+test,39,hybrid_no_gate,I bring happiness.,Subject-verb agreement,0.48
+test,40,hybrid_no_gate,"Good morning, sunshine.",,0.305
+test,41,hybrid_no_gate,It very cold outside.,Pronoun agreement,0.407
+test,42,hybrid_no_gate,I'm in love.,,0.449
+test,43,hybrid_no_gate,I busy.,,0.392
+test,44,hybrid_no_gate,Less is more.,,0.324
+test,45,hybrid_no_gate,Him will eat later.,,0.379
+test,46,hybrid_no_gate,Sarah forgot his laptop at home before leaving for work.,,0.564
+test,47,hybrid_no_gate,John and David prepared the slides herself.,,0.454
+test,48,hybrid_no_gate,"Everyone should bring their own laptop, shouldn't he?",,0.771
+test,49,hybrid_no_gate,If drink coffee every morning before starting work.,Spelling; Word order,0.656
+test,50,hybrid_no_gate,She explained to me the problem yesterday.,Preposition,0.501
+test,51,hybrid_no_gate,We discussed yesterday about the new project.,,0.436
+test,52,hybrid_no_gate,I will meet you on Monday at the office in 10 AM.,,0.679
+test,53,hybrid_no_gate,She is very good at solving complex technical problems.,Preposition,0.515
+test,54,hybrid_no_gate,I usually start my day with a cup of coffee and a quick review of my emails.,,0.894
+test,55,hybrid_no_gate,Have you finished preparing the presentation for tomorrow's client meeting?,,0.764
+test,56,hybrid_no_gate,Sarah and Michael are planning to visit London during the Christmas holidays.,,0.611
+test,57,hybrid_no_gate,"Although the project was challenging, the team successfully delivered everything on time.",,0.821
+test,58,hybrid_no_gate,Could you please let me know if there are any updates regarding the deployment?,,0.759
+test,59,hybrid_no_gate,My manager asked me to review the requirements before discussing them with the development team.,,0.798
+test,60,hybrid_no_gate,"The application processes customer requests, validates the information, and generates a detailed report automatically.",,1.012
+brief,1,hybrid_no_gate,She goes to college every day.,Subject-verb agreement,0.374
+brief,2,hybrid_no_gate,He has completed the assignment.,Subject-verb agreement,0.341
+brief,3,hybrid_no_gate,They were playing cricket.,Subject-verb agreement,0.375
+brief,4,hybrid_no_gate,I am interested in NLP.,Preposition,0.41
+brief,5,hybrid_no_gate,Each student has submitted the report.,Subject-verb agreement,0.416
+brief,6,hybrid_no_gate,The results of the experiment are significant.,Subject-verb agreement,0.426
+brief,7,hybrid_no_gate,She discussed the research proposal.,Preposition,0.371
+brief,8,hybrid_no_gate,He bought a university book.,Article and determiner,0.442
+brief,9,hybrid_no_gate,I have seen him yesterday.,,0.407
+brief,10,hybrid_no_gate,The students completed their assignments.,,0.386
+test,1,hybrid,She eats food.,Subject-verb agreement,0.462
+test,2,hybrid,SHE PULLS OUT OF RACE.,Subject-verb agreement,0.504
+test,3,hybrid,I'll meat you.,,0.387
+test,4,hybrid,I didn't know it was a holiday.,Verb tense and aspect,0.677
+test,5,hybrid,He watches a movie every day.,Subject-verb agreement; Spelling,0.551
+test,6,hybrid,He created a mobile app.,Verb tense and aspect; Spelling,0.55
+test,7,hybrid,She has a pet.,Subject-verb agreement,0.444
+test,8,hybrid,She went to office.,,0.469
+test,9,hybrid,Her family is visiting.,Verb tense and aspect,0.499
+test,10,hybrid,Winter is coming.,Verb tense and aspect,0.377
+test,11,hybrid,I need a new laptop.,Singular/plural noun,0.543
+test,12,hybrid,ICICI Bank revise FD interest rate.,,0.631
+test,13,hybrid,Tomorrow is childrens' day.,,0.589
+test,14,hybrid,It is my birthday yesterday.,,0.387
+test,15,hybrid,What is your name?,Spelling,0.618
+test,16,hybrid,This is an NLP App assignment.,Article and determiner,0.54
+test,17,hybrid,I loves travelling.,,0.298
+test,18,hybrid,What is your favourite food?,Subject-verb agreement; Pronoun agreement,0.443
+test,19,hybrid,I'm going to New Zealand.,Verb tense and aspect; Preposition,0.529
+test,20,hybrid,My fav colour is blue.,,0.478
+test,21,hybrid,My kids toys are everywhere.,,0.457
+test,22,hybrid,I like to sit on the couch.,Article and determiner,0.527
+test,23,hybrid,I like rains.,,0.331
+test,24,hybrid,My exam is coming.,Subject-verb agreement,0.419
+test,25,hybrid,I love Indian food.,,0.392
+test,26,hybrid,I want to travel the world.,Article and determiner,0.543
+test,27,hybrid,She brings me cookies.,Subject-verb agreement,0.392
+test,28,hybrid,She was laying on the floors.,,0.426
+test,29,hybrid,Lets go for a walk.,,0.494
+test,30,hybrid,I play the piano.,Subject-verb agreement,0.481
+test,31,hybrid,I went to Madeira.,,0.378
+test,32,hybrid,Can you pass me a spoon?,Article and determiner,0.496
+test,33,hybrid,Which clothes is this?,,0.291
+test,34,hybrid,Nature is heaven.,,0.32
+test,35,hybrid,She bought me flowers.,Verb tense and aspect; Singular/plural noun,0.483
+test,36,hybrid,I am scared of height.,,0.392
+test,37,hybrid,I like swimming.,,0.298
+test,38,hybrid,Some friendship lasts longer.,,0.438
+test,39,hybrid,I bring happiness.,Subject-verb agreement,0.438
+test,40,hybrid,"Good morning, sunshine.",,0.296
+test,41,hybrid,Its very cold outside.,,0.508
+test,42,hybrid,I'm in love.,,0.404
+test,43,hybrid,I busy.,,0.33
+test,44,hybrid,Less is more.,,0.327
+test,45,hybrid,Him will eat later.,,0.397
+test,46,hybrid,Sarah forgot his laptop at home before leaving for work.,,0.576
+test,47,hybrid,John and David prepared the slides herself.,,0.514
+test,48,hybrid,"Everyone should bring their own laptop, shouldn't he?",,0.675
+test,49,hybrid,I every morning drink coffee before starting work.,,0.786
+test,50,hybrid,She explained to me the problem yesterday.,Preposition,0.584
+test,51,hybrid,We discussed yesterday about the new project.,,0.53
+test,52,hybrid,I will meet you on Monday at the office in 10 AM.,,0.668
+test,53,hybrid,She is very good at solving complex technical problems.,Preposition,0.615
+test,54,hybrid,I usually start my day with a cup of coffee and a quick review of my emails.,,1.058
+test,55,hybrid,Have you finished preparing the presentation for tomorrow's client meeting?,,0.68
+test,56,hybrid,Sarah and Michael are planning to visit London during the Christmas holidays.,,0.657
+test,57,hybrid,"Although the project was challenging, the team successfully delivered everything on time.",,0.826
+test,58,hybrid,Could you please let me know if there are any updates regarding the deployment?,,0.793
+test,59,hybrid,My manager asked me to review the requirements before discussing them with the development team.,,0.822
+test,60,hybrid,"The application processes customer requests, validates the information, and generates a detailed report automatically.",,0.929
+brief,1,hybrid,She goes to college every day.,Subject-verb agreement,0.485
+brief,2,hybrid,He has completed the assignment.,Subject-verb agreement,0.453
+brief,3,hybrid,They were playing cricket.,Subject-verb agreement,0.404
+brief,4,hybrid,I am interested in NLP.,Preposition,0.501
+brief,5,hybrid,Each student has submitted the report.,Subject-verb agreement,0.501
+brief,6,hybrid,The results of the experiment are significant.,Subject-verb agreement,0.602
+brief,7,hybrid,She discussed the research proposal.,Preposition,0.481
+brief,8,hybrid,He bought a university book.,Article and determiner,0.512
+brief,9,hybrid,I have seen him yesterday.,,0.367
+brief,10,hybrid,The students completed their assignments.,,0.366
