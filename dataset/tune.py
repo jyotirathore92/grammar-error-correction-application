@@ -13,6 +13,7 @@ from dataset.prepare import PROJECT, TUNING_SET
 REPORT = PROJECT / "docs" / "tuning-results.md"
 CUTOFFS = [number / 4 for number in range(-40, 41)]  # -10 to 10, in steps of 0.25.
 ACCEPT_ALL = float("-inf")
+MIN_GAIN = 0.005  # A smaller gain in F0.5 is only a few edits, so it may be chance.
 
 
 @dataclass(frozen=True)
@@ -116,6 +117,11 @@ def find_best(practice):
         result.f_half, result.cutoff, result.supported_cutoff), reverse=True)
 
 
+def choose(best, current):
+    """Keep the current cut-offs, unless the best ones are clearly better."""
+    return best if best.f_half - current.f_half >= MIN_GAIN else current
+
+
 def describe(name, result, correct_count):
     """Return one row of the results table."""
     return (f"| {name} | {result.cutoff} | {result.supported_cutoff} | {result.right} "
@@ -130,7 +136,8 @@ def main():
     practice = [prepare_sentence(engine, row) for row in rows.itertuples()]
     old = json.loads(CONFIG.read_text(encoding="utf-8"))
     results = find_best(practice)
-    best = results[0]
+    current = evaluate(practice, **old)
+    chosen = choose(results[0], current)
 
     correct_count = sum(sentence.is_correct for sentence in practice)
     lines = ["# Tuning results", "",
@@ -139,14 +146,16 @@ def main():
              "| Recall | F0.5 | Correct sentences changed |",
              "|---|---|---|---|---|---|---|---|---|---|",
              describe("No gate", evaluate(practice, ACCEPT_ALL, ACCEPT_ALL), correct_count),
-             describe("Before", evaluate(practice, **old), correct_count),
+             describe("Current", current, correct_count),
              *(describe(f"Number {place}", result, correct_count)
-               for place, result in enumerate(results[:5], start=1))]
+               for place, result in enumerate(results[:5], start=1)),
+             "", f"Chosen: {chosen.cutoff}, and {chosen.supported_cutoff} with support. The "
+             f"current cut-offs stay unless F0.5 improves by at least {MIN_GAIN}."]
     text = "\n".join(lines) + "\n"
     REPORT.parent.mkdir(exist_ok=True)  # docs/ is not in the repository.
     REPORT.write_text(text, encoding="utf-8")
-    CONFIG.write_text(json.dumps({"cutoff": best.cutoff,
-                                  "supported_cutoff": best.supported_cutoff}, indent=2)
+    CONFIG.write_text(json.dumps({"cutoff": chosen.cutoff,
+                                  "supported_cutoff": chosen.supported_cutoff}, indent=2)
                       + "\n", encoding="utf-8")
     print(text)
 

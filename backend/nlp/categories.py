@@ -1,5 +1,6 @@
 """Finds the changes between a sentence and its correction, and names each mistake."""
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from functools import lru_cache
 
 import errant
@@ -61,9 +62,21 @@ def get_category(errant_type, original, replacement):
     if (code == "DET" and original.lower() in PRONOUNS
             and replacement.lower() in POSSESSIVES):
         return PRONOUN
-    if code in SPELLING_CODES:
+    if code in SPELLING_CODES or is_joined_word(original, replacement):
         return SPELLING
     return CATEGORIES.get(code, OTHER)
+
+
+def is_joined_word(original, replacement):
+    """Say whether one word should be two, such as "alot" or "everday" -> "every day".
+
+    ERRANT has no type for this. The letters must be almost the same, so that a real
+    change of words, such as "gonna" -> "going to", does not count.
+    """
+    before, after = original.lower(), replacement.lower()
+    if " " in before or " " not in after or before[:1] != after[:1]:
+        return False
+    return SequenceMatcher(None, before, after.replace(" ", "")).ratio() >= 0.9
 
 
 def find_edits(source, target):

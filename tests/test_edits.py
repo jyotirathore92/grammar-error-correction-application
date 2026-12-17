@@ -1,7 +1,7 @@
 """Tests for splitting corrections into edits and applying some of them."""
 import pytest
 
-from backend.nlp.categories import AGREEMENT, ARTICLE, OTHER, PREPOSITION, TENSE
+from backend.nlp.categories import AGREEMENT, ARTICLE, OTHER, PREPOSITION, SPELLING, TENSE
 from backend.nlp.edits import SourceSentence
 
 PAIRS = [
@@ -65,3 +65,15 @@ def test_extra_spaces_stay_as_typed():
     corrected, [verb, article] = sentence.apply(sentence.find_edits("She goes to the college."))
     assert corrected == "She  goes   to the college."
     assert (text[verb.start:verb.end], article.replacement) == ("go", "the ")
+
+
+@pytest.mark.parametrize("wrong, right", [
+    ("everday", "every day"), ("everyday", "every day"), ("alot", "a lot")])
+def test_joined_word_is_one_spelling_mistake(wrong, right):
+    [edit] = SourceSentence(f"She goes {wrong}.").find_edits(f"She goes {right}.")
+    assert (edit.original, edit.replacement, edit.category) == (wrong, right, SPELLING)
+
+
+def test_a_new_article_is_not_a_joined_word():
+    edits = SourceSentence("He gave informations.").find_edits("He gave an information.")
+    assert [edit.replacement for edit in edits] == ["an", "information"]

@@ -1,7 +1,7 @@
 """Tests for measuring corrections and choosing the cut-offs. No model is loaded."""
 import pytest
 
-from dataset.tune import Practice, compare, evaluate, f_half, find_best
+from dataset.tune import Practice, Result, choose, compare, evaluate, f_half, find_best
 
 GO, TWO, BAD = (1, 2, "goes"), (3, 4, "dogs"), (0, 1, "Her")
 
@@ -48,3 +48,13 @@ def test_finds_cutoffs_that_separate_good_from_bad():
     best = find_best(practice)[0]
     # All perfect pairs are equal here, so the highest cut-offs that still work win.
     assert (best.cutoff, best.supported_cutoff, best.f_half) == (3.0, -1.0, 1.0)
+
+
+def test_changes_the_cutoffs_only_for_a_clear_gain():
+    """The numbers of our second tuning run, where two pairs were practically equal."""
+    current = Result(-1.0, -1.5, right=408, wrong=35, missed=121, changed_correct=2)
+    tiny_gain = Result(-0.75, -0.75, right=406, wrong=34, missed=123, changed_correct=2)
+    clear_gain = Result(0.0, 0.0, right=408, wrong=20, missed=121, changed_correct=2)
+    assert tiny_gain.f_half > current.f_half
+    assert choose(tiny_gain, current) is current
+    assert choose(clear_gain, current) is clear_gain

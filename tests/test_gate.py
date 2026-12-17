@@ -62,6 +62,13 @@ def test_tools_do_not_fix_the_same_problem_twice():
     assert candidate.is_supported
 
 
+def test_a_name_without_capitals_is_not_replaced_by_another_name():
+    """A real case: "rahul" became "Raul"."""
+    source = SourceSentence("I met rahul.")
+    problem = RuleMatch(6, 11, ["Rahul", "Raoul", "Raul"], "Possible spelling mistake found.")
+    assert collect_candidates(source, None, [problem], FakeT5(Raul=5)) == []
+
+
 def test_language_tool_does_not_override_t5():
     source = SourceSentence("He run yesterday.")
     problem = RuleMatch(3, 6, ["runs"], "Use a third-person verb.")

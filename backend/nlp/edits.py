@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from errant.edit import Edit as ErrantEdit
 
-from backend.nlp.categories import get_annotator, get_category
+from backend.nlp.categories import get_annotator, get_category, is_joined_word
 from backend.nlp.engine import apply_errors
 
 OPENING = {"(", "[", "{"}
@@ -152,13 +152,14 @@ def find_small_edits(before, after):
 
     ERRANT joins neighbouring changes: adding "with a" is one edit called OTHER, which
     hides a missing preposition and a missing article. Edits with a real name stay
-    whole, because "have seen -> saw" is one change of tense.
+    whole, because "have seen -> saw" is one change of tense. So do joined words: the
+    parts of "everday -> every day" make no sense alone.
     """
     annotator = get_annotator()
     pieces = annotator.merge(annotator.align(before, after), "all-split")
     small = []
     for edit in annotator.annotate(before, after):
-        if not edit.type.endswith(":OTHER"):
+        if not edit.type.endswith(":OTHER") or is_joined_word(edit.o_str, edit.c_str):
             small.append(edit)
             continue
         small += [annotator.classify(piece) for piece in pieces

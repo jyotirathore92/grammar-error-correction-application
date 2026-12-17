@@ -75,6 +75,8 @@ def collect_candidates(source, suggestion, problems, t5):
         # "I am agree", removing "am" and writing "agreeing" gives "I agreeing".
         if any(touches(source, edit, problem) for edit in edits):
             continue
+        if needs_only_capitals(source, problem):
+            continue
         options = [keep_grammar(source.find_edits(text))
                    for text in get_versions(source, problem)]
         options = [option for option in options if option]
@@ -91,6 +93,17 @@ def collect_candidates(source, suggestion, problems, t5):
 def keep_grammar(edits):
     """Drop rewording, punctuation and everything else that is not a named mistake."""
     return [edit for edit in edits if edit.category != OTHER]
+
+
+def needs_only_capitals(source, problem):
+    """Say whether the word is right apart from its capitals, like the name "rahul".
+
+    LanguageTool suggests "Rahul", but also other names, such as "Raul". Capitals belong
+    to Other, so without this check we would choose one of the wrong names.
+    """
+    word = source.text[problem.start:problem.end]
+    return any(option != word and option.lower() == word.lower()
+               for option in problem.replacements)
 
 
 def get_versions(source, problem):

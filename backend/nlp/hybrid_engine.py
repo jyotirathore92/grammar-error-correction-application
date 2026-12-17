@@ -1,11 +1,13 @@
 """The real grammar engine: joins T5, LanguageTool, the gate and the explanations."""
 import json
 import logging
+import re
+from dataclasses import replace
 from pathlib import Path
 
 from backend.nlp.correctors import LanguageToolCorrector, T5Corrector
 from backend.nlp.edits import SourceSentence
-from backend.nlp.engine import GrammarError, SentenceResult
+from backend.nlp.engine import GrammarError, SentenceResult, apply_errors
 from backend.nlp.explain import explain
 from backend.nlp.gate import Gate, collect_candidates
 
@@ -40,6 +42,12 @@ class HybridEngine:
 
     def correct(self, sentence):
         """Find, classify, correct and explain the errors in one sentence."""
+        if is_all_capitals(sentence):
+            return restore_capitals(sentence, self.check(to_normal_case(sentence)))
+        return self.check(sentence)
+
+    def check(self, sentence):
+        """Do the work of correct(), for a sentence in normal case."""
         suggestion = self.t5 and attempt(self.t5.suggest, sentence)
         problems = self.language_tool and attempt(self.language_tool.find_problems, sentence)
         if suggestion is None and problems is None:
@@ -54,6 +62,33 @@ class HybridEngine:
             candidates = [decision.candidate for decision in self.gate.decide(source, candidates)
                           if decision.is_accepted]
         return build_result(source, candidates)
+
+
+def is_all_capitals(sentence):
+    """Say whether every letter is a capital. One word alone may be a name, like "NASA"."""
+    return sentence.isupper() and len(sentence.split()) > 1
+
+
+def to_normal_case(sentence):
+    """Return the sentence as it is usually written: the tools know little else.
+
+    This loses nothing, because capitals mean nothing if every letter is one. The length
+    must stay the same, so that the positions of errors still fit the typed sentence.
+    """
+    small = "".join(letter.lower() if len(letter.lower()) == 1 else letter
+                    for letter in sentence)
+    small = re.sub(r"\bi\b", "I", small)
+    first = next(index for index, letter in enumerate(small) if letter.isalpha())
+    return small[:first] + sentence[first] + small[first + 1:]
+
+
+def restore_capitals(sentence, result):
+    """Return the result for the sentence as it was typed, in capitals."""
+    errors = [replace(error, original=sentence[error.start:error.end],
+                      replacement=error.replacement.upper()) for error in result.errors]
+    # "usa" -> "USA" was only wrong in our copy, not in what the user typed.
+    errors = [error for error in errors if error.original != error.replacement]
+    return SentenceResult(sentence, apply_errors(sentence, errors), errors)
 
 
 def attempt(action, *arguments):

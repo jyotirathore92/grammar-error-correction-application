@@ -4,7 +4,7 @@ import pytest
 from backend.app import create_app
 from backend.nlp.correctors import RuleMatch
 from backend.nlp.engine import apply_errors
-from backend.nlp.hybrid_engine import MODES, HybridEngine
+from backend.nlp.hybrid_engine import MODES, HybridEngine, to_normal_case
 
 SENTENCE = "He have bought an university book."
 
@@ -52,6 +52,29 @@ def test_positions_match_the_text_after_an_emoji():
     for error in result.errors:
         assert text[error.start:error.end] == error.original
     assert apply_errors(text, result.errors) == result.corrected
+
+
+def test_sentence_in_capitals_is_corrected_in_capitals():
+    text = SENTENCE.upper()
+    result = make_engine().correct(text)
+    assert result.original == text
+    assert result.corrected == "HE HAS BOUGHT A UNIVERSITY BOOK."
+    assert [text[error.start:error.end] for error in result.errors] == ["HAVE", "AN"]
+
+
+def test_capitals_that_were_already_right_are_not_an_error():
+    class FixesTheName(FakeT5):
+        def find_problems(self, sentence):
+            return [RuleMatch(8, 11, ["USA"], "Spelling.")]
+
+    result = make_engine(language_tool=FixesTheName()).correct("SEE THE USA.")
+    assert (result.corrected, result.errors) == ("SEE THE USA.", [])
+
+
+def test_normal_case_keeps_the_length_and_the_word_i():
+    assert to_normal_case('"MY DOG AND I RUN."') == '"My dog and I run."'
+    text = "\u0130 AM HERE."  # A Turkish capital whose small form is two characters.
+    assert len(to_normal_case(text)) == len(text)
 
 
 @pytest.mark.parametrize(
