@@ -7,9 +7,11 @@ import sys
 import pandas as pd
 import pytest
 
+from backend.nlp.categories import AGREEMENT, SPELLING, TENSE
 from dataset.prepare import TUNING_SET
 from evaluation.evaluate import (
-    Counts, count_changes, count_exact_matches, count_overcorrections, count_right_categories,
+    Counts, count_by_category, count_changes, count_exact_matches, count_overcorrections,
+    count_right_categories,
 )
 
 SOURCE = "He watch a movie everday."
@@ -34,6 +36,14 @@ def test_wrong_fix_in_the_right_place_counts_twice():
     rows = make_rows(["She go home.", "She went home.", "She goes home."])
     assert count_changes(rows) == Counts(wrong=1, missed=1)
     assert count_changes(rows, only_place=True) == Counts(right=1)
+
+
+def test_wrong_fix_counts_for_the_type_of_change_that_was_made():
+    rows = make_rows(["She go home.", "She went home.", "She goes home."],
+                     [SOURCE, BOTH_FIXED, BOTH_FIXED])
+    assert count_by_category(rows) == {
+        TENSE: Counts(wrong=1), AGREEMENT: Counts(right=1, missed=1),
+        SPELLING: Counts(right=1)}
 
 
 def test_any_accepted_correction_is_enough():

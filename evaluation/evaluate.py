@@ -3,7 +3,7 @@ from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 
-from backend.nlp.categories import get_annotator
+from backend.nlp.categories import get_annotator, get_category
 from evaluation.check_test_set import SEPARATOR
 
 
@@ -40,12 +40,16 @@ class Counts:
 
 @lru_cache(maxsize=None)
 def find_changes(source, text):
-    """Return ERRANT's changes from source to text, as (start, end, new words)."""
+    """Return ERRANT's changes from source to text, as (start, end, new words, type).
+
+    Our own code only gives ERRANT's type codes the names of our categories.
+    """
     if source == text:
         return ()
     annotator = get_annotator()
     before, after = (annotator.parse(words, tokenise=True) for words in (source, text))
-    return tuple((edit.o_start, edit.o_end, edit.c_str)
+    return tuple((edit.o_start, edit.o_end, edit.c_str,
+                  get_category(edit.type, edit.o_str, edit.c_str))
                  for edit in annotator.annotate(before, after))
 
 
@@ -62,20 +66,53 @@ def compare(made, needed, only_place=False):
                   sum(count for change, count in needed.items() if change not in made))
 
 
-def count_changes(rows, only_place=False):
-    """Return the total counts. Each row has a source, an output and its references.
+def match_references(rows, only_place=False):
+    """Return (changes made, changes needed) for each row, using its best reference.
 
-    As in ERRANT, each sentence uses the reference that gives the best total so far.
+    As in ERRANT, the best reference is the one that gives the best total so far.
     """
-    total = Counts()
+    total, matches = Counts(), []
     for row in rows.itertuples():
         made = find_changes(row.source, row.output)
-        options = [compare(made, find_changes(row.source, reference), only_place)
+        options = [find_changes(row.source, reference)
                    for reference in row.references.split(SEPARATOR)]
-        # ERRANT rounds to 4 digits here, which can decide between two references.
-        total += max(options, key=lambda counts: (
-            round((total + counts).f_half, 4), counts.right, -counts.wrong, -counts.missed))
-    return total
+
+        def rank(needed):
+            counts = compare(made, needed, only_place)
+            # ERRANT rounds to 4 digits here, which can decide between two references.
+            return (round((total + counts).f_half, 4), counts.right, -counts.wrong,
+                    -counts.missed)
+
+        best = max(options, key=rank)
+        total += compare(made, best, only_place)
+        matches.append((made, best))
+    return matches
+
+
+def count_changes(rows, only_place=False):
+    """Return the total counts. Each row has a source, an output and its references."""
+    return sum((compare(made, needed, only_place)
+                for made, needed in match_references(rows, only_place)), Counts())
+
+
+def count_by_category(rows):
+    """Return the counts for each category.
+
+    As in ERRANT, a wrong change counts for the type of change that was made. "go ->
+    went" is wrong for tense, while the missing "go -> goes" is missed for agreement.
+    """
+    result = {}
+    for made, needed in match_references(rows):
+        for name in {change[3] for change in (*made, *needed)}:
+            counts = Counts(
+                right=sum(change[3] == name and change[:3] in {m[:3] for m in made}
+                          for change in needed),
+                wrong=sum(change[3] == name and change[:3] not in {n[:3] for n in needed}
+                          for change in made),
+                missed=sum(change[3] == name and change[:3] not in {m[:3] for m in made}
+                           for change in needed))
+            result[name] = result.get(name, Counts()) + counts
+    return result
 
 
 def is_exact(row):
