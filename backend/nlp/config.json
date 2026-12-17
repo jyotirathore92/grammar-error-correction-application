@@ -1,4 +1,4 @@
 {
-  "cutoff": 1.0,
-  "supported_cutoff": -1.0
+  "cutoff": -1.0,
+  "supported_cutoff": -1.5
 }

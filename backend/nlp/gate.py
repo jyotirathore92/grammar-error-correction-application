@@ -28,7 +28,7 @@ class Decision:
 
 
 class Gate:
-    """Accepts an edit only if T5 finds the sentence clearly more likely with it."""
+    """Accepts an edit only if T5 does not find the sentence clearly less likely with it."""
 
     def __init__(self, t5, cutoff, supported_cutoff):
         """Set the lowest accepted scores.

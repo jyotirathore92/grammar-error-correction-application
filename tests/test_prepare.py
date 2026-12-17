@@ -6,7 +6,7 @@ import pandas as pd
 from backend.nlp.categories import (
     AGREEMENT, ARTICLE, CATEGORIES, TENSE, LabelledEdit,
 )
-from dataset.prepare import agreed_categories, build_tuning_set
+from dataset.prepare import agreed_categories, build_tuning_set, clean, keep_unseen
 
 
 def person(*categories):
@@ -35,6 +35,22 @@ def test_one_person_fixing_two_articles_is_still_one_person():
 
 def test_correct_sentence_has_no_types():
     assert agreed_categories([[], [], [], []]) == []
+
+
+def test_leaves_out_sentences_that_t5_was_trained_on():
+    raw = pd.DataFrame(
+        [["He go .", "He goes .", "train_updated.csv"],
+         ["She go .", "She goes .", "eval_updated.csv"],
+         # Found in both files, so T5 may have seen it.
+         ["They goes .", "They go .", "eval_updated.csv"],
+         ["They goes .", "They go .", "train_updated.csv"],
+         # clean() shows 10 random sentences, so it needs at least 10.
+         *[[f"Fine {letter} .", f"Fine {letter} .", "train_updated.csv"]
+           for letter in "abcdefgh"]],
+        columns=["input", "target", "file"])
+    cleaned, _ = clean(raw)
+    unseen, _ = keep_unseen(cleaned)
+    assert list(unseen.source) == ["She go."]
 
 
 def make_labelled():

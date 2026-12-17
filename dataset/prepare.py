@@ -14,6 +14,9 @@ from dataset.download import load_raw
 PROJECT = Path(__file__).resolve().parent.parent
 FINDINGS = PROJECT / "docs" / "dataset-findings.md"
 TUNING_SET = PROJECT / "data" / "tuning_set.csv"
+# T5's authors published their training code, and it trains on this file. T5 may therefore
+# remember its answers, which would make T5's scores look better than they are.
+T5_TRAINING_FILE = "train_updated.csv"
 MISTAKE_COUNT = 200  # Practice sentences that contain mistakes.
 CORRECT_COUNT = 100  # Practice sentences that the app should leave alone.
 SEED = 42  # Fixed, so that every run picks the same random rows.
@@ -89,7 +92,8 @@ def choose_target(source, targets):
 
 def clean(raw):
     """Return one row per sentence, and Markdown lines saying what was done."""
-    pairs = pd.DataFrame({"source": raw.input.map(tidy), "target": raw.target.map(tidy)})
+    pairs = pd.DataFrame({"source": raw.input.map(tidy), "target": raw.target.map(tidy),
+                          "file": raw.file})
     # A usable pair has text, with at least one letter, on both sides.
     has_text = pairs.source.str.contains("[A-Za-z]", na=False) & pairs.target.str.contains(
         "[A-Za-z]", na=False)
@@ -100,7 +104,8 @@ def clean(raw):
         targets = list(group.target)
         target = choose_target(source, targets)
         rows.append({"source": source, "target": target, "targets": targets,
-                     "is_correct": target == source})
+                     "is_correct": target == source,
+                     "seen_by_t5": (group.file == T5_TRAINING_FILE).any()})
     cleaned = pd.DataFrame(rows)
 
     lines = ["", "## Cleaning", "",
@@ -191,6 +196,16 @@ def count_categories(labelled):
     return lines + ["", f"Sentences with no agreed type: {none}"]
 
 
+def keep_unseen(labelled):
+    """Keep the sentences that T5 was probably not trained on, and say how many."""
+    unseen = labelled[~labelled.seen_by_t5]
+    lines = ["", "## Sentences T5 has probably not seen", "",
+             f"- Left out, from {T5_TRAINING_FILE}: {len(labelled) - len(unseen)}",
+             f"- Available for the practice sentences: {len(unseen)}",
+             f"- Already correct: {unseen.is_correct.sum()}"]
+    return unseen, lines
+
+
 def choose_with_mistakes(labelled, total):
     """Choose sentences with mistakes, shared as evenly as possible over the seven types.
 
@@ -258,10 +273,12 @@ def main():
     cleaned, cleaning = clean(raw)
     single, preprocessing = keep_single_sentences(cleaned)
     labelled = label(single)
-    tuning_set = build_tuning_set(labelled)
+    unseen, leaving_out = keep_unseen(labelled)
+    tuning_set = build_tuning_set(unseen)
     tuning_set.to_csv(TUNING_SET, index=False, lineterminator="\n")
     lines = ["# Dataset findings", "", *inspect(raw), *cleaning, *preprocessing,
-             *count_categories(labelled), *describe_tuning_set(tuning_set)]
+             *count_categories(labelled), *leaving_out,
+             *describe_tuning_set(tuning_set)]
     text = "\n".join(lines) + "\n"
     FINDINGS.parent.mkdir(exist_ok=True)
     FINDINGS.write_text(text, encoding="utf-8")
