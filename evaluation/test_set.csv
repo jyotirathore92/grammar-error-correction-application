@@ -1,0 +1,61 @@
+id,source,references,categories,is_correct,note
+1,She eat food.,She eats food.,Subject-verb agreement,False,
+2,SHE PULL OUT OF RACE.,SHE PULLED OUT OF THE RACE. || SHE PULLS OUT OF THE RACE.,Verb tense and aspect; Article and determiner,False,capitals; two mistakes
+3,I'll meat you.,I'll meet you.,Spelling,False,"a real word, but the wrong one"
+4,I didn't knew it was a holiday.,I didn't know it was a holiday.,Verb tense and aspect,False,
+5,He watch a movie everday.,He watches a movie every day.,Subject-verb agreement; Spelling,False,two mistakes
+6,He create a mobile ap.,He created a mobile app. || He creates a mobile app.,Verb tense and aspect; Spelling,False,two mistakes
+7,She have a pet.,She has a pet.,Subject-verb agreement,False,
+8,She went to office.,She went to the office.,Article and determiner,False,
+9,Her family is visit.,Her family is visiting.,Verb tense and aspect,False,
+10,Winter is come.,Winter has come. || Winter is coming.,Verb tense and aspect,False,
+11,I need a new laptops.,I need a new laptop. || I need new laptops.,Singular/plural noun,False,
+12,ICICI Bank revise FD interest rate.,ICICI Bank revises FD interest rates. || ICICI Bank revised FD interest rates.,Subject-verb agreement; Singular/plural noun,False,name; two mistakes
+13,Tomorrow is childrens' day.,Tomorrow is children's day. || Tomorrow is Children's Day.,Other,False,apostrophe
+14,It is my birthday yesterday.,It was my birthday yesterday.,Verb tense and aspect,False,needs context
+15,What's is your name?,What's your name? || What is your name?,Other,False,extra verb
+16,This is NLP App assignment.,This is an NLP App assignment.,Article and determiner,False,
+17,I loves travelling.,I love travelling.,Subject-verb agreement,False,
+18,What are you favourite food?,What is your favourite food? || What are your favourite foods?,Subject-verb agreement; Pronoun agreement,False,two mistakes
+19,I'm am going New Zealand.,I am going to New Zealand. || I'm going to New Zealand.,Other; Preposition,False,extra verb; two mistakes
+20,My fav colour is blue.,My fav colour is blue.,,True,informal word
+21,My kids toys are everywhere.,My kids' toys are everywhere. || My kid's toys are everywhere.,Other,False,apostrophe
+22,I like to sit on couch.,I like to sit on the couch. || I like to sit on a couch.,Article and determiner,False,
+23,I like rains.,I like the rain. || I like rain.,Singular/plural noun,False,
+24,My exam are coming.,My exams are coming. || My exam is coming.,Singular/plural noun,False,
+25,I love Indian food.,I love Indian food.,,True,
+26,I want to travel world.,I want to travel the world. || I want to travel around the world.,Article and determiner,False,
+27,She bring me cookies.,She brought me cookies. || She brings me cookies.,Verb tense and aspect,False,
+28,She was laying on the floors.,She was lying on the floor.,Other; Singular/plural noun,False,two mistakes
+29,Lets go for a walk.,Let's go for a walk.,Spelling,False,contraction
+30,I plays the piano.,I play the piano.,Subject-verb agreement,False,
+31,I went to Madeira.,I went to Madeira.,,True,name
+32,Can you pass me spoon?,Can you pass me the spoon? || Can you pass me a spoon?,Article and determiner,False,question
+33,Which clothes is this?,Which clothes are these?,Subject-verb agreement,False,two words must change
+34,Nature is heaven.,Nature is heaven.,,True,unusual but correct
+35,She buyed me flower.,She bought me flowers. || She bought me a flower.,Verb tense and aspect; Singular/plural noun,False,two mistakes
+36,I am scared of height.,I am scared of heights.,Singular/plural noun,False,
+37,I like swimming.,I like swimming.,,True,
+38,Some friendship lasts longer.,Some friendships last longer.,Singular/plural noun; Subject-verb agreement,False,two mistakes
+39,I brings happiness.,I bring happiness.,Subject-verb agreement,False,
+40,"Good morning, sunshine.","Good morning, sunshine.",,True,no verb
+41,Its very cold outside.,It's very cold outside. || It is very cold outside.,Spelling,False,contraction
+42,I'm in love.,I'm in love.,,True,
+43,I busy.,I am busy. || I'm busy.,Other,False,missing verb
+44,Less is more.,Less is more.,,True,unusual but correct
+45,Him will eat later.,He will eat later.,Pronoun agreement,False,
+46,Sarah forgot his laptop at home before leaving for work.,Sarah forgot her laptop at home before leaving for work.,Pronoun agreement,False,needs context
+47,John and David prepared the slides herself.,John and David prepared the slides themselves.,Pronoun agreement,False,needs context
+48,"Everyone should bring their own laptop, shouldn't he?","Everyone should bring their own laptop, shouldn't they?",Pronoun agreement,False,needs context
+49,I every morning drink coffee before starting work.,I drink coffee every morning before starting work. || Every morning I drink coffee before starting work.,Word order,False,
+50,She explained me the problem yesterday.,She explained the problem to me yesterday.,Word order; Preposition,False,two mistakes
+51,We discussed yesterday about the new project.,We discussed the new project yesterday. || Yesterday we discussed the new project.,Word order; Preposition,False,two mistakes
+52,I will meet you on Monday at the office in 10 AM.,I will meet you on Monday at the office at 10 AM.,Preposition,False,
+53,She is very good in solving complex technical problems.,She is very good at solving complex technical problems.,Preposition,False,
+54,I usually start my day with a cup of coffee and a quick review of my emails.,I usually start my day with a cup of coffee and a quick review of my emails.,,True,long
+55,Have you finished preparing the presentation for tomorrow's client meeting?,Have you finished preparing the presentation for tomorrow's client meeting?,,True,question
+56,Sarah and Michael are planning to visit London during the Christmas holidays.,Sarah and Michael are planning to visit London during the Christmas holidays.,,True,names
+57,"Although the project was challenging, the team successfully delivered everything on time.","Although the project was challenging, the team successfully delivered everything on time.",,True,long
+58,Could you please let me know if there are any updates regarding the deployment?,Could you please let me know if there are any updates regarding the deployment?,,True,question
+59,My manager asked me to review the requirements before discussing them with the development team.,My manager asked me to review the requirements before discussing them with the development team.,,True,long
+60,"The application processes customer requests, validates the information, and generates a detailed report automatically.","The application processes customer requests, validates the information, and generates a detailed report automatically.",,True,long
