@@ -19,11 +19,13 @@ CATEGORIES = {
     "VERB:SVA": AGREEMENT,
     "VERB:TENSE": TENSE,
     "VERB:FORM": TENSE,
+    "VERB:INFL": TENSE,  # A form that does not exist, such as "buyed".
     "DET": ARTICLE,
     "PREP": PREPOSITION,
     "PRON": PRONOUN,
     "WO": WORD_ORDER,
     "NOUN:NUM": NOUN_NUMBER,
+    "NOUN:INFL": NOUN_NUMBER,  # A plural that does not exist, such as "informations".
 }
 
 # Kept apart from the seven above, because the assignment does not count spelling as a

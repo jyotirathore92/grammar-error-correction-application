@@ -1,6 +1,6 @@
-"""PLACEHOLDER: returns fixed answers and does NO grammar checking.
+"""For the API tests only: returns fixed answers and does NO grammar checking.
 
-It lets us build and test the API before the real engine exists (Task 2B).
+The app itself uses HybridEngine. This keeps the API tests fast.
 """
 from backend.nlp.categories import AGREEMENT, ARTICLE, PREPOSITION
 from backend.nlp.engine import GrammarError, SentenceResult, apply_errors

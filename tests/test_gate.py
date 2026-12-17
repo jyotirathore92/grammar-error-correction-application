@@ -53,6 +53,15 @@ def test_t5_chooses_between_language_tool_replacements():
     assert (candidate.edit.replacement, candidate.message) == ("were", "Use a plural verb.")
 
 
+def test_tools_do_not_fix_the_same_problem_twice():
+    """A real case: both changes together gave "I agreeing with you"."""
+    source = SourceSentence("I am agree with you.")
+    problem = RuleMatch(2, 10, ["agree", "am agreeing"], "Did you mean 'agree'?")
+    [candidate] = collect_candidates(source, "I agree with you.", [problem], FakeT5())
+    assert (candidate.edit.original, candidate.edit.replacement) == ("am", "")
+    assert candidate.is_supported
+
+
 def test_language_tool_does_not_override_t5():
     source = SourceSentence("He run yesterday.")
     problem = RuleMatch(3, 6, ["runs"], "Use a third-person verb.")

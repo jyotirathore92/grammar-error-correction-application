@@ -67,15 +67,20 @@ def collect_candidates(source, suggestion, problems, t5):
     """Combine the edits of T5 and LanguageTool, without the category Other.
 
     T5's edits come first, because it reads the whole sentence. LanguageTool adds edits
-    where T5 changed nothing. suggestion is None if T5 is not used.
+    where T5 changed nothing. suggestion and t5 are None if T5 is not used.
     """
     edits = keep_grammar(source.find_edits(suggestion)) if suggestion else []
     for problem in problems:
+        # Both tools may fix the same problem in different ways. Together they clash: for
+        # "I am agree", removing "am" and writing "agreeing" gives "I agreeing".
+        if any(touches(source, edit, problem) for edit in edits):
+            continue
         options = [keep_grammar(source.find_edits(text))
                    for text in get_versions(source, problem)]
-        options = [option for option in options
-                   if option and not any(overlap(new, old) for new in option for old in edits)]
-        if options:
+        options = [option for option in options if option]
+        if options and t5 is None:
+            edits += options[0]
+        elif options:
             # LanguageTool's first replacement is not always right, so T5 chooses.
             versions = [source.apply([*edits, *option])[0] for option in options]
             scores = t5.score(source.text, versions)
@@ -94,10 +99,10 @@ def get_versions(source, problem):
             for replacement in problem.replacements]
 
 
-def overlap(one, other):
-    """Say whether two edits change the same words, or add words at the same place."""
-    return (one.first < other.last and other.first < one.last) or (
-        (one.first, one.last) == (other.first, other.last))
+def touches(source, edit, problem):
+    """Say whether an edit changes or borders the words that LanguageTool flagged."""
+    _, [placed] = source.apply([edit])
+    return placed.start <= problem.end and problem.start <= placed.end
 
 
 def find_message(source, edit, problems):

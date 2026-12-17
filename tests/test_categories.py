@@ -14,6 +14,8 @@ from backend.nlp.categories import (
         ("She go", "She goes", "R:VERB:SVA", AGREEMENT),
         ("I have seen him yesterday.", "I saw him yesterday.", "R:VERB:TENSE", TENSE),
         ("She is play cricket.", "She is playing cricket.", "R:VERB:FORM", TENSE),
+        ("She buyed a car.", "She bought a car.", "R:VERB:INFL", TENSE),
+        ("He gave me informations.", "He gave me information.", "R:NOUN:INFL", NOUN_NUMBER),
         ("He bought an university book.", "He bought a university book.", "R:DET", ARTICLE),
         ("I am interested on NLP.", "I am interested in NLP.", "R:PREP", PREPOSITION),
         ("I gave it to they.", "I gave it to them.", "R:PRON", PRONOUN),

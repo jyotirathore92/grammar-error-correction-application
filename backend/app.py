@@ -5,13 +5,12 @@ from flask import Flask, abort, jsonify, request
 from werkzeug.exceptions import BadRequest, HTTPException, RequestEntityTooLarge
 
 from backend.nlp.preprocess import split_sentences
-from backend.nlp.stub_engine import StubEngine
 
 FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
 
-MAX_CHARACTERS = 5000
-# In bytes. An emoji can take 12 bytes in escaped JSON, so 5,000 need about 60 KB.
-MAX_BODY_BYTES = 64 * 1024
+MAX_CHARACTERS = 2000  # Checking this much text takes about 30 seconds.
+# In bytes. An emoji can take 12 bytes in escaped JSON, so 2,000 need about 24 KB.
+MAX_BODY_BYTES = 32 * 1024
 TOO_LONG = f"The text is too long. The limit is {MAX_CHARACTERS:,} characters."
 
 
@@ -69,7 +68,10 @@ def create_app(engine=None):
     function without arguments.
     """
     if engine is None:
-        engine = StubEngine()  # Placeholder. Task 2B puts the real engine here.
+        # Imported only here, because it loads PyTorch, which tests with a fake engine
+        # do not need. Run without --debug: its reloader would load the models twice.
+        from backend.nlp.hybrid_engine import HybridEngine
+        engine = HybridEngine.load()
 
     # static_url_path="" serves frontend files from the root, e.g. /style.css.
     app = Flask(__name__, static_folder=FRONTEND, static_url_path="")

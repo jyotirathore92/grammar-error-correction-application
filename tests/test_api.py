@@ -4,12 +4,13 @@ import json
 import pytest
 
 from backend.app import MAX_CHARACTERS, create_app
+from backend.nlp.stub_engine import StubEngine
 
 
 @pytest.fixture
 def client():
     """A new test client for each test, like @BeforeEach. No running server is needed."""
-    return create_app().test_client()
+    return create_app(StubEngine()).test_client()
 
 
 def correct(client, text):
