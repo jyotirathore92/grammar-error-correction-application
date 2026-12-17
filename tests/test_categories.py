@@ -2,8 +2,8 @@
 import pytest
 
 from backend.nlp.categories import (
-    AGREEMENT, ARTICLE, NOUN_NUMBER, OTHER, PREPOSITION, PRONOUN, TENSE, WORD_ORDER,
-    find_edits,
+    AGREEMENT, ARTICLE, NOUN_NUMBER, OTHER, PREPOSITION, PRONOUN, SPELLING, TENSE,
+    WORD_ORDER, find_edits,
 )
 
 
@@ -19,7 +19,8 @@ from backend.nlp.categories import (
         ("I gave it to they.", "I gave it to them.", "R:PRON", PRONOUN),
         ("To school I went yesterday.", "I went to school yesterday.", "R:WO", WORD_ORDER),
         ("I have two book.", "I have two books.", "R:NOUN:NUM", NOUN_NUMBER),
-        ("Afther that he left.", "After that he left.", "R:SPELL", OTHER),
+        ("Afther that he left.", "After that he left.", "R:SPELL", SPELLING),
+        ("After that he left.", "After that, he left.", "M:PUNCT", OTHER),
         # Missing and unnecessary words get the same category as replaced ones.
         ("I bought new laptop.", "I bought a new laptop.", "M:DET", ARTICLE),
         ("She discussed about the plan.", "She discussed the plan.", "U:PREP", PREPOSITION),

@@ -11,6 +11,7 @@ PREPOSITION = "Preposition"
 PRONOUN = "Pronoun agreement"
 WORD_ORDER = "Word order"
 NOUN_NUMBER = "Singular/plural noun"
+SPELLING = "Spelling"
 OTHER = "Other"
 
 # ERRANT's codes, without the first letter, and the assignment's names for them.
@@ -24,6 +25,10 @@ CATEGORIES = {
     "WO": WORD_ORDER,
     "NOUN:NUM": NOUN_NUMBER,
 }
+
+# Kept apart from the seven above, because the assignment does not count spelling as a
+# grammar category. CONTR is a wrongly written contraction, such as "dont".
+SPELLING_CODES = {"SPELL", "CONTR"}
 
 POSSESSIVES = {"my", "your", "his", "her", "its", "our", "their"}
 PRONOUNS = POSSESSIVES | {
@@ -54,6 +59,8 @@ def get_category(errant_type, original, replacement):
     if (code == "DET" and original.lower() in PRONOUNS
             and replacement.lower() in POSSESSIVES):
         return PRONOUN
+    if code in SPELLING_CODES:
+        return SPELLING
     return CATEGORIES.get(code, OTHER)
 
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from backend.nlp.categories import CATEGORIES, OTHER, find_edits
+from backend.nlp.categories import CATEGORIES, OTHER, SPELLING, find_edits
 from backend.nlp.preprocess import split_sentences
 from dataset.download import load_raw
 
@@ -180,7 +180,7 @@ def count_categories(labelled):
              "more than 100.", "",
              "| Type | Sentences | Percent | Example sentence | Change |",
              "|---|---|---|---|---|"]
-    names = dict.fromkeys([*CATEGORIES.values(), OTHER])  # Each name once, in order.
+    names = dict.fromkeys([*CATEGORIES.values(), SPELLING, OTHER])  # Each name once, in order.
     tables = {name: labelled[labelled.categories.map(lambda found: name in found)]
               for name in names}
     for name, rows in sorted(tables.items(), key=lambda item: -len(item[1])):

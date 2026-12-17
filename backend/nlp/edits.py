@@ -164,7 +164,8 @@ def find_small_edits(before, after):
         small += [annotator.classify(piece) for piece in pieces
                   if edit.o_start <= piece.o_start and piece.o_end <= edit.o_end
                   and edit.c_start <= piece.c_start and piece.c_end <= edit.c_end]
-    return join_split_words(annotator, before, after, small)
+    joined = join_split_words(annotator, before, after, small)
+    return [cover_whole_word(before, after, edit) for edit in joined]
 
 
 def join_split_words(annotator, before, after, edits):
@@ -182,6 +183,19 @@ def join_split_words(annotator, before, after, edits):
         else:
             joined.append(edit)
     return joined
+
+
+def cover_whole_word(before, after, edit):
+    """Extend an edit that changes half a written word, so the user sees all of it.
+
+    "nt" -> "n't" becomes "dont" -> "don't". The kind of mistake stays the same.
+    """
+    start = -1 if is_inside_word(before, edit.o_start) and edit.c_start else 0
+    end = 1 if is_inside_word(before, edit.o_end) and is_inside_word(after, edit.c_end) else 0
+    if not start and not end:
+        return edit
+    span = [edit.o_start + start, edit.o_end + end, edit.c_start + start, edit.c_end + end]
+    return ErrantEdit(before, after, span, edit.type)
 
 
 def is_inside_word(doc, index):
