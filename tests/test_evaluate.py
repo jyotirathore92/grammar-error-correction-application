@@ -116,3 +116,26 @@ def test_agrees_with_errants_own_programs(tmp_path):
     assert ours.right and ours.wrong and ours.missed
     assert ours == run_errant(tmp_path, rows)
     assert count_changes(rows, only_place=True) == run_errant(tmp_path, rows, "-ds")
+
+
+def test_sentence_list_judges_each_sentence():
+    from evaluation.sentences import make_rows
+    answers = pd.DataFrame([
+        [1, "He go.", "He goes. || He went.", "He went.", "Verb", False],
+        [2, "He go.", "He goes.", "He go.", "", False],
+        [3, "He goes.", "He goes.", "He goes.", "", True],
+    ], columns=["id", "source", "references", "output", "output_categories", "is_correct"])
+    rows = make_rows(answers)
+    assert rows[0][2] == ["He goes.", "He went."]
+    assert [row[5] for row in rows] == ["Pass", "Fail", "Pass (left unchanged)"]
+    assert rows[1][4] == "-"
+
+
+def test_sentence_list_formats():
+    from evaluation.sentences import to_html, to_markdown
+    rows = [[1, "I <3 it.", ["I love it.", "I like it."], "I <3 it.", "-", "Fail"]]
+    markdown = to_markdown(rows, "0 of 1")
+    assert "I love it. <br>or I like it." in markdown and "**Fail**" in markdown
+    html = to_html(rows, "0 of 1")
+    assert "I &lt;3 it." in html and "<3" not in html  # A sentence is never read as HTML.
+    assert '<td class="fail">Fail</td>' in html

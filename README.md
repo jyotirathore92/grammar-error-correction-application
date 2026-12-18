@@ -22,7 +22,9 @@ No graphics card is needed.
 
 ## Installation
 
-In Windows PowerShell:
+We built the app on Windows 11 and also ran it on a Linux machine in the BITS Prayogshala lab.
+
+### Windows (PowerShell)
 
 ```powershell
 git clone https://github.com/jyotirathore92/grammar-error-correction-application.git
@@ -31,12 +33,41 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`, here and below. We tested only on Windows 11.
+### Linux, for example the BITS Prayogshala lab (bash)
+
+On Linux the paths use `/`, and the environment's programs are in `.venv/bin/`, not `.venv\Scripts\`.
+
+```bash
+git clone https://github.com/jyotirathore92/grammar-error-correction-application.git
+cd grammar-error-correction-application
+python3 --version                # needs 3.11 or later; we used 3.13
+java -version                    # needs 17 or later
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+If a step fails:
+
+| Message | Fix |
+|---|---|
+| `ensurepip is not available` | `sudo apt install python3-venv` |
+| `java: command not found` | `sudo apt install openjdk-17-jre-headless` |
+| No space left on the disk | On Linux, the normal `torch` also installs graphics-card libraries of several GB. Install the smaller CPU version first: `.venv/bin/python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`, then run the `-r requirements.txt` command again. |
+
+On macOS, use the Linux commands.
 
 ## Running the app
 
+Windows:
+
 ```powershell
 .venv\Scripts\python -m flask --app backend.app run --port 5001
+```
+
+Linux:
+
+```bash
+.venv/bin/python -m flask --app backend.app run --port 5001
 ```
 
 Then open http://localhost:5001.
@@ -82,7 +113,7 @@ If something is wrong with the request, the response is `{"error": "message"}`.
 
 ## Tests and evaluation
 
-| Command, after `.venv\Scripts\python -m` | What it does |
+| Command, after `.venv\Scripts\python -m` (Windows) or `.venv/bin/python -m` (Linux) | What it does |
 |---|---|
 | `pytest` | Runs the normal tests, in seconds |
 | `pytest -m slow` | Runs the tests that load the real models |
@@ -91,7 +122,7 @@ If something is wrong with the request, the response is `{"error": "message"}`.
 | `dataset.prepare` | Downloads the dataset and chooses the practice sentences again |
 | `dataset.tune` | Looks for the best cut-offs for the gate, in about 7 minutes |
 
-The results on 60 new sentences are in [evaluation/results/tables.md](evaluation/results/tables.md).
+The scores on 60 new sentences are in [evaluation/results/tables.md](evaluation/results/tables.md). Every sentence with our output is in [evaluation/results/sentences.md](evaluation/results/sentences.md), and in `sentences.html` for a browser.
 
 ## Folders
 

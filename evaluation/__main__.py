@@ -5,7 +5,7 @@ python -m evaluation --rerun   everything, with the real models (about 10 minute
 """
 import argparse
 
-from evaluation import overcorrection, run_modes, tables, trace
+from evaluation import overcorrection, run_modes, sentences, tables, trace
 
 
 def main():
@@ -16,6 +16,7 @@ def main():
         trace.main()
         overcorrection.main()
     tables.main()
+    sentences.main()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our app on the 60 test sentences</title>
+<style>
+body { font: 15px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #bbb; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+th { background: #eef2ff; position: sticky; top: 0; }
+.fail { color: #b91c1c; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Our app on the 60 test sentences</h1>
+<p>36 of 60 sentences are exactly right.</p>
+<table>
+<tr><th>No.</th><th>Input</th><th>Accepted answers</th><th>Our app</th><th>Types found</th><th>Result</th></tr>
+<tr><td>1</td><td>She eat food.</td><td>She eats food.</td><td>She eats food.</td><td>Subject-verb agreement</td><td>Pass</td></tr>
+<tr><td>2</td><td>SHE PULL OUT OF RACE.</td><td>SHE PULLED OUT OF THE RACE.<br>or SHE PULLS OUT OF THE RACE.</td><td>SHE PULLS OUT OF RACE.</td><td>Subject-verb agreement</td><td class="fail">Fail</td></tr>
+<tr><td>3</td><td>I&#x27;ll meat you.</td><td>I&#x27;ll meet you.</td><td>I&#x27;ll meat you.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>4</td><td>I didn&#x27;t knew it was a holiday.</td><td>I didn&#x27;t know it was a holiday.</td><td>I didn&#x27;t know it was a holiday.</td><td>Verb tense and aspect</td><td>Pass</td></tr>
+<tr><td>5</td><td>He watch a movie everday.</td><td>He watches a movie every day.</td><td>He watches a movie every day.</td><td>Subject-verb agreement; Spelling</td><td>Pass</td></tr>
+<tr><td>6</td><td>He create a mobile ap.</td><td>He created a mobile app.<br>or He creates a mobile app.</td><td>He created a mobile app.</td><td>Verb tense and aspect; Spelling</td><td>Pass</td></tr>
+<tr><td>7</td><td>She have a pet.</td><td>She has a pet.</td><td>She has a pet.</td><td>Subject-verb agreement</td><td>Pass</td></tr>
+<tr><td>8</td><td>She went to office.</td><td>She went to the office.</td><td>She went to office.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>9</td><td>Her family is visit.</td><td>Her family is visiting.</td><td>Her family is visiting.</td><td>Verb tense and aspect</td><td>Pass</td></tr>
+<tr><td>10</td><td>Winter is come.</td><td>Winter has come.<br>or Winter is coming.</td><td>Winter is coming.</td><td>Verb tense and aspect</td><td>Pass</td></tr>
+<tr><td>11</td><td>I need a new laptops.</td><td>I need a new laptop.<br>or I need new laptops.</td><td>I need a new laptop.</td><td>Singular/plural noun</td><td>Pass</td></tr>
+<tr><td>12</td><td>ICICI Bank revise FD interest rate.</td><td>ICICI Bank revises FD interest rates.<br>or ICICI Bank revised FD interest rates.</td><td>ICICI Bank revise FD interest rate.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>13</td><td>Tomorrow is childrens&#x27; day.</td><td>Tomorrow is children&#x27;s day.<br>or Tomorrow is Children&#x27;s Day.</td><td>Tomorrow is childrens&#x27; day.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>14</td><td>It is my birthday yesterday.</td><td>It was my birthday yesterday.</td><td>It is my birthday yesterday.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>15</td><td>What&#x27;s is your name?</td><td>What&#x27;s your name?<br>or What is your name?</td><td>What is your name?</td><td>Spelling</td><td>Pass</td></tr>
+<tr><td>16</td><td>This is NLP App assignment.</td><td>This is an NLP App assignment.</td><td>This is an NLP App assignment.</td><td>Article and determiner</td><td>Pass</td></tr>
+<tr><td>17</td><td>I loves travelling.</td><td>I love travelling.</td><td>I loves travelling.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>18</td><td>What are you favourite food?</td><td>What is your favourite food?<br>or What are your favourite foods?</td><td>What is your favourite food?</td><td>Subject-verb agreement; Pronoun agreement</td><td>Pass</td></tr>
+<tr><td>19</td><td>I&#x27;m am going New Zealand.</td><td>I am going to New Zealand.<br>or I&#x27;m going to New Zealand.</td><td>I&#x27;m going to New Zealand.</td><td>Verb tense and aspect; Preposition</td><td>Pass</td></tr>
+<tr><td>20</td><td>My fav colour is blue.</td><td>My fav colour is blue.</td><td>My fav colour is blue.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>21</td><td>My kids toys are everywhere.</td><td>My kids&#x27; toys are everywhere.<br>or My kid&#x27;s toys are everywhere.</td><td>My kids toys are everywhere.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>22</td><td>I like to sit on couch.</td><td>I like to sit on the couch.<br>or I like to sit on a couch.</td><td>I like to sit on the couch.</td><td>Article and determiner</td><td>Pass</td></tr>
+<tr><td>23</td><td>I like rains.</td><td>I like the rain.<br>or I like rain.</td><td>I like rains.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>24</td><td>My exam are coming.</td><td>My exams are coming.<br>or My exam is coming.</td><td>My exam is coming.</td><td>Subject-verb agreement</td><td>Pass</td></tr>
+<tr><td>25</td><td>I love Indian food.</td><td>I love Indian food.</td><td>I love Indian food.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>26</td><td>I want to travel world.</td><td>I want to travel the world.<br>or I want to travel around the world.</td><td>I want to travel the world.</td><td>Article and determiner</td><td>Pass</td></tr>
+<tr><td>27</td><td>She bring me cookies.</td><td>She brought me cookies.<br>or She brings me cookies.</td><td>She brings me cookies.</td><td>Subject-verb agreement</td><td>Pass</td></tr>
+<tr><td>28</td><td>She was laying on the floors.</td><td>She was lying on the floor.</td><td>She was laying on the floors.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>29</td><td>Lets go for a walk.</td><td>Let&#x27;s go for a walk.</td><td>Lets go for a walk.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>30</td><td>I plays the piano.</td><td>I play the piano.</td><td>I play the piano.</td><td>Subject-verb agreement</td><td>Pass</td></tr>
+<tr><td>31</td><td>I went to Madeira.</td><td>I went to Madeira.</td><td>I went to Madeira.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>32</td><td>Can you pass me spoon?</td><td>Can you pass me the spoon?<br>or Can you pass me a spoon?</td><td>Can you pass me a spoon?</td><td>Article and determiner</td><td>Pass</td></tr>
+<tr><td>33</td><td>Which clothes is this?</td><td>Which clothes are these?</td><td>Which clothes is this?</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>34</td><td>Nature is heaven.</td><td>Nature is heaven.</td><td>Nature is heaven.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>35</td><td>She buyed me flower.</td><td>She bought me flowers.<br>or She bought me a flower.</td><td>She bought me flowers.</td><td>Verb tense and aspect; Singular/plural noun</td><td>Pass</td></tr>
+<tr><td>36</td><td>I am scared of height.</td><td>I am scared of heights.</td><td>I am scared of height.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>37</td><td>I like swimming.</td><td>I like swimming.</td><td>I like swimming.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>38</td><td>Some friendship lasts longer.</td><td>Some friendships last longer.</td><td>Some friendship lasts longer.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>39</td><td>I brings happiness.</td><td>I bring happiness.</td><td>I bring happiness.</td><td>Subject-verb agreement</td><td>Pass</td></tr>
+<tr><td>40</td><td>Good morning, sunshine.</td><td>Good morning, sunshine.</td><td>Good morning, sunshine.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>41</td><td>Its very cold outside.</td><td>It&#x27;s very cold outside.<br>or It is very cold outside.</td><td>Its very cold outside.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>42</td><td>I&#x27;m in love.</td><td>I&#x27;m in love.</td><td>I&#x27;m in love.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>43</td><td>I busy.</td><td>I am busy.<br>or I&#x27;m busy.</td><td>I busy.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>44</td><td>Less is more.</td><td>Less is more.</td><td>Less is more.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>45</td><td>Him will eat later.</td><td>He will eat later.</td><td>Him will eat later.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>46</td><td>Sarah forgot his laptop at home before leaving for work.</td><td>Sarah forgot her laptop at home before leaving for work.</td><td>Sarah forgot his laptop at home before leaving for work.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>47</td><td>John and David prepared the slides herself.</td><td>John and David prepared the slides themselves.</td><td>John and David prepared the slides herself.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>48</td><td>Everyone should bring their own laptop, shouldn&#x27;t he?</td><td>Everyone should bring their own laptop, shouldn&#x27;t they?</td><td>Everyone should bring their own laptop, shouldn&#x27;t he?</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>49</td><td>I every morning drink coffee before starting work.</td><td>I drink coffee every morning before starting work.<br>or Every morning I drink coffee before starting work.</td><td>I every morning drink coffee before starting work.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>50</td><td>She explained me the problem yesterday.</td><td>She explained the problem to me yesterday.</td><td>She explained to me the problem yesterday.</td><td>Preposition</td><td class="fail">Fail</td></tr>
+<tr><td>51</td><td>We discussed yesterday about the new project.</td><td>We discussed the new project yesterday.<br>or Yesterday we discussed the new project.</td><td>We discussed yesterday about the new project.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>52</td><td>I will meet you on Monday at the office in 10 AM.</td><td>I will meet you on Monday at the office at 10 AM.</td><td>I will meet you on Monday at the office in 10 AM.</td><td>-</td><td class="fail">Fail</td></tr>
+<tr><td>53</td><td>She is very good in solving complex technical problems.</td><td>She is very good at solving complex technical problems.</td><td>She is very good at solving complex technical problems.</td><td>Preposition</td><td>Pass</td></tr>
+<tr><td>54</td><td>I usually start my day with a cup of coffee and a quick review of my emails.</td><td>I usually start my day with a cup of coffee and a quick review of my emails.</td><td>I usually start my day with a cup of coffee and a quick review of my emails.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>55</td><td>Have you finished preparing the presentation for tomorrow&#x27;s client meeting?</td><td>Have you finished preparing the presentation for tomorrow&#x27;s client meeting?</td><td>Have you finished preparing the presentation for tomorrow&#x27;s client meeting?</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>56</td><td>Sarah and Michael are planning to visit London during the Christmas holidays.</td><td>Sarah and Michael are planning to visit London during the Christmas holidays.</td><td>Sarah and Michael are planning to visit London during the Christmas holidays.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>57</td><td>Although the project was challenging, the team successfully delivered everything on time.</td><td>Although the project was challenging, the team successfully delivered everything on time.</td><td>Although the project was challenging, the team successfully delivered everything on time.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>58</td><td>Could you please let me know if there are any updates regarding the deployment?</td><td>Could you please let me know if there are any updates regarding the deployment?</td><td>Could you please let me know if there are any updates regarding the deployment?</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>59</td><td>My manager asked me to review the requirements before discussing them with the development team.</td><td>My manager asked me to review the requirements before discussing them with the development team.</td><td>My manager asked me to review the requirements before discussing them with the development team.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+<tr><td>60</td><td>The application processes customer requests, validates the information, and generates a detailed report automatically.</td><td>The application processes customer requests, validates the information, and generates a detailed report automatically.</td><td>The application processes customer requests, validates the information, and generates a detailed report automatically.</td><td>-</td><td>Pass (left unchanged)</td></tr>
+</table>
+</body>
+</html>
